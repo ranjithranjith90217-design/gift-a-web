@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>I'm Really Sorry 🥺🧸 | Gift A Web</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --peach-bg: #fff5f5;
+            --rose-soft: #ffe3e8;
+            --coral-main: #ff5c77;
+            --coral-dark: #e03e5a;
+            --plum-text: #4a2531;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #fff9fa 0%, #ffe8ec 48%, #ffd6de 100%);
+            color: var(--plum-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-script { font-family: 'Dancing Script', cursive; }
+        .font-hand { font-family: 'Caveat', cursive; }
+        .font-ui { font-family: 'Outfit', sans-serif; }
+
+        /* Floating Background Elements */
+        #bg-floaters {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floater {
+            position: absolute;
+            top: -40px;
+            animation: driftDown linear forwards;
+            opacity: 0.65;
+        }
+
+        @keyframes driftDown {
+            0% { transform: translateY(-40px) rotate(0deg); }
+            100% { transform: translateY(108vh) rotate(360deg); }
+        }
+
+        /* Cute Cream Card */
+        .sorry-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 3px solid #ffffff;
+            box-shadow: 
+                0 20px 45px rgba(224, 62, 90, 0.14),
+                0 0 0 4px rgba(255, 182, 198, 0.35);
+            border-radius: 32px;
+        }
+
+        /* Step Transition */
+        .step-screen {
+            display: none;
+            animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .step-screen.active {
+            display: flex;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Teddy Sit-up Animation */
+        .teddy-wrapper {
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom center;
+        }
+        .teddy-squat {
+            transform: translateY(18px) scaleY(0.82) scaleX(1.08) !important;
+        }
+        .teddy-happy-jump {
+            animation: happyBounce 0.9s ease-in-out infinite alternate;
+        }
+        @keyframes happyBounce {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* Teardrop animation */
+        .teardrop {
+            animation: tearDropFall 1.4s infinite;
+        }
+        @keyframes tearDropFall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(18px); opacity: 0; }
+        }
+
+        /* Action Button */
+        .btn-coral {
+            background: linear-gradient(135deg, #ff5c77 0%, #e03e5a 100%);
+            color: #fff;
+            border: 2px solid #ffe5ea;
+            box-shadow: 0 10px 24px rgba(224, 62, 90, 0.32);
+            transition: all 0.25s ease;
+        }
+        .btn-coral:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(224, 62, 90, 0.42);
+        }
+        .btn-coral:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        /* Lined Apology Notepad */
+        .apology-paper {
+            background-color: #fffafa;
+            background-image: linear-gradient(#ffd6e0 1px, transparent 1px);
+            background-size: 100% 30px;
+            line-height: 30px;
+            border: 2px solid #ffc2d1;
+            box-shadow: inset 0 0 20px rgba(255, 182, 198, 0.25), 0 8px 20px rgba(224, 62, 90, 0.08);
+        }
+
+        /* Bilingual Guide Box */
+        .guide-ribbon {
+            background: linear-gradient(90deg, rgba(255, 240, 244, 0.95), rgba(255, 228, 235, 0.95));
+            border: 1.5px dashed #ff8da3;
+        }
+
+        /* Ultra-Luxury Bespoke Studio Modal Styles */
+        .luxury-modal-backdrop {
+            background: radial-gradient(circle at top, rgba(45, 10, 28, 0.90) 0%, rgba(12, 4, 10, 0.97) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .luxury-modal-box {
+            background: linear-gradient(165deg, #240c1a 0%, #14060e 55%, #1c0a15 100%);
+            border: 1px solid rgba(255, 143, 171, 0.35);
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.85),
+                0 0 50px rgba(255, 92, 119, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .luxury-step-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 143, 171, 0.2);
+            transition: all 0.3s ease;
+        }
+        .luxury-step-card:focus-within {
+            border-color: rgba(255, 143, 171, 0.65);
+            box-shadow: 0 8px 30px rgba(255, 92, 119, 0.15);
+            background: linear-gradient(145deg, rgba(255, 92, 119, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+        }
+
+        .luxury-input {
+            background: rgba(10, 3, 8, 0.75);
+            border: 1px solid rgba(255, 182, 198, 0.22);
+            color: #fff5f8;
+            transition: all 0.25s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+        .luxury-input:focus {
+            outline: none;
+            border-color: #ff758f;
+            box-shadow: 0 0 0 3px rgba(255, 117, 143, 0.2);
+            background: rgba(20, 6, 15, 0.95);
+        }
+
+        .lang-pill-active {
+            background: linear-gradient(135deg, #ff5c77, #d63453);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(255, 92, 119, 0.4);
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 143, 171, 0.45); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen pb-24">
+
+    <!-- Floating Background Clouds/Hearts -->
+    <div id="bg-floaters"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="relative z-30 w-full max-w-md mx-auto px-4 pt-3 flex items-center justify-between">
+        <a href="../../index.html" class="bg-white/85 px-3.5 py-1.5 rounded-full text-xs text-[#9e3148] hover:bg-white transition flex items-center gap-1.5 font-semibold shadow-sm border border-pink-200">
+            <i class="fa-solid fa-arrow-left"></i> Hub
+        </a>
+
+        <!-- Step Dots -->
+        <div class="flex items-center gap-1.5 bg-white/85 px-3 py-1.5 rounded-full shadow-sm border border-pink-200">
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-[#ff5c77] transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-pink-200 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-pink-200 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-pink-200 transition-all duration-300"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <!-- Guide Toggle -->
+            <button onclick="toggleAllGuides()" id="guide-toggle-btn" class="bg-white/85 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-[#c92a49] border border-pink-200 shadow-sm flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Edit Info</span>
+            </button>
+            <!-- Music Button -->
+            <button id="music-btn" onclick="toggleMusic()" class="w-8 h-8 rounded-full bg-white/85 flex items-center justify-center text-[#ff5c77] text-xs shadow-sm border border-pink-200">
+                <i id="music-icon" class="fa-solid fa-volume-xmark"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN STAGE ================= -->
+    <main class="relative z-20 flex-1 flex items-center justify-center px-4 py-2">
+        <div class="w-full max-w-md">
+
+            <!-- ==========================================
+                 STEP 1: EAR-HOLDING TEDDY SIT-UPS (THOPPUKARANAM)
+                 ========================================== -->
+            <section id="step-1" class="step-screen active sorry-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Guide Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left shadow-sm">
+                    <div class="flex items-center justify-between mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#d63453] flex items-center gap-1">
+                            <i class="fa-solid fa-pen-nib"></i> Step 1 Editable (இங்கே மாற்றலாம்)
+                        </span>
+                        <span class="text-[10px] bg-[#ff5c77] text-white px-2 py-0.5 rounded-full font-bold">₹99 Special</span>
+                    </div>
+                    <p class="text-[11px] text-[#6b2637] leading-snug font-ui">
+                        <strong>EN:</strong> Partner's Nickname, Apology Headline & Reason for Sorry.<br>
+                        <strong>தமிழ்:</strong> உங்கள் அன்பானவரின் செல்லப் பெயர் மற்றும் சாரி கேட்கும் வாசகம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase bg-pink-100 text-[#d63453] px-3 py-1 rounded-full mb-1">
+                    🥺 Peace Offering #1
+                </span>
+
+                <h1 class="font-script text-4xl text-[#c92a49] mt-1">
+                    I'm So Sorry, <span id="p-name">Cutie</span>!
+                </h1>
+                <p id="p-sub" class="text-sm text-[#7a3b4b] mt-0.5 mb-2">
+                    Tap the Teddy <strong>5 times</strong> to make me do sit-ups (Thoppukaranam) for my mistake! 👇
+                </p>
+
+                <!-- INTERACTIVE TEDDY BEAR STAGE -->
+                <div onclick="doTeddySitup()" class="relative w-56 h-56 flex flex-col items-center justify-end my-1 cursor-pointer select-none group">
+                    
+                    <!-- Weather Above Teddy: Rain Cloud -> Rainbow -->
+                    <div id="teddy-weather" class="absolute top-0 left-1/2 -translate-x-1/2 text-3xl transition-all duration-500">
+                        🌧️
+                    </div>
+
+                    <!-- Floating Sit-up Pop Badge -->
+                    <div id="situp-pop" class="hidden absolute top-7 right-3 bg-[#ff5c77] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md animate-bounce">
+                        Sorry! 🥺
+                    </div>
+
+                    <!-- Cute SVG Teddy Bear Holding Ears -->
+                    <div id="teddy-svg-wrap" class="teddy-wrapper w-44 h-44 flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                            <!-- Shadow -->
+                            <ellipse cx="100" cy="186" rx="52" ry="8" fill="rgba(180, 80, 100, 0.18)"/>
+                            
+                            <!-- Left & Right Ears -->
+                            <circle cx="55" cy="52" r="22" fill="#c68652" stroke="#8c5327" stroke-width="3.5"/>
+                            <circle cx="55" cy="52" r="12" fill="#f7b2b7"/>
+                            <circle cx="145" cy="52" r="22" fill="#c68652" stroke="#8c5327" stroke-width="3.5"/>
+                            <circle cx="145" cy="52" r="12" fill="#f7b2b7"/>
+
+                            <!-- Body -->
+                            <ellipse cx="100" cy="142" rx="44" ry="38" fill="#d49561" stroke="#8c5327" stroke-width="3.5"/>
+                            <!-- Tummy Patch -->
+                            <ellipse cx="100" cy="145" rx="26" ry="23" fill="#fae1c8"/>
+                            <!-- Cute Heart on Tummy -->
+                            <path d="M100 153 C100 153 88 144 88 137 C88 133 92 130 96 130 C98 130 100 132 100 134 C100 132 102 130 104 130 C108 130 112 133 112 137 C112 144 100 153 100 153 Z" fill="#ff5c77"/>
+
+                            <!-- Feet -->
+                            <ellipse cx="72" cy="176" rx="18" ry="12" fill="#c68652" stroke="#8c5327" stroke-width="3.5"/>
+                            <ellipse cx="72" cy="176" rx="10" ry="6" fill="#f7b2b7"/>
+                            <ellipse cx="128" cy="176" rx="18" ry="12" fill="#c68652" stroke="#8c5327" stroke-width="3.5"/>
+                            <ellipse cx="128" cy="176" rx="10" ry="6" fill="#f7b2b7"/>
+
+                            <!-- Head -->
+                            <circle cx="100" cy="85" r="46" fill="#d49561" stroke="#8c5327" stroke-width="3.5"/>
+
+                            <!-- Blush Cheeks -->
+                            <ellipse cx="68" cy="94" rx="10" ry="6" fill="#ff8da3" opacity="0.7"/>
+                            <ellipse cx="132" cy="94" rx="10" ry="6" fill="#ff8da3" opacity="0.7"/>
+
+                            <!-- Puppy Eyes -->
+                            <circle cx="80" cy="78" r="7" fill="#3b1d11"/>
+                            <circle cx="78" cy="75" r="2.5" fill="#ffffff"/>
+                            <circle cx="120" cy="78" r="7" fill="#3b1d11"/>
+                            <circle cx="118" cy="75" r="2.5" fill="#ffffff"/>
+
+                            <!-- Pleading Eyebrows -->
+                            <path id="teddy-brows" d="M70 66 Q80 62 86 68 M130 66 Q120 62 114 68" stroke="#5c2d16" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                            <!-- Teardrops (Hidden when forgiven) -->
+                            <g id="teddy-tears">
+                                <path class="teardrop" d="M73 86 Q69 94 73 97 Q77 94 73 86 Z" fill="#4cc9f0"/>
+                                <path class="teardrop" d="M127 86 Q123 94 127 97 Q131 94 127 86 Z" fill="#4cc9f0"/>
+                            </g>
+
+                            <!-- Snout -->
+                            <ellipse cx="100" cy="94" rx="17" ry="13" fill="#fae1c8"/>
+                            <!-- Nose -->
+                            <ellipse cx="100" cy="89" rx="6.5" ry="4.5" fill="#4a2511"/>
+                            <!-- Mouth (Sad -> Happy) -->
+                            <path id="teddy-mouth" d="M92 101 Q100 95 108 101" stroke="#4a2511" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                            <!-- Arms Holding Ears (Thoppukaranam Pose!) -->
+                            <path d="M62 126 Q34 90 52 56" stroke="#c68652" stroke-width="16" fill="none" stroke-linecap="round"/>
+                            <path d="M62 126 Q34 90 52 56" stroke="#8c5327" stroke-width="19" fill="none" stroke-linecap="round" opacity="0.25"/>
+                            <circle cx="52" cy="56" r="10" fill="#c68652" stroke="#8c5327" stroke-width="3"/>
+
+                            <path d="M138 126 Q166 90 148 56" stroke="#c68652" stroke-width="16" fill="none" stroke-linecap="round"/>
+                            <circle cx="148" cy="56" r="10" fill="#c68652" stroke="#8c5327" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Sit-up Progress Pill -->
+                <div class="w-full max-w-xs bg-pink-100 rounded-full h-4 p-0.5 mb-2 border border-pink-200 overflow-hidden">
+                    <div id="situp-bar" class="h-full bg-gradient-to-r from-[#ff758f] to-[#e03e5a] rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <p id="situp-status" class="text-xs font-semibold text-[#b8324f] mb-4">
+                    Sit-ups Done: <span id="situp-count">0</span> / 5 🧸 (Tap Teddy!)
+                </p>
+
+                <!-- Raised Action Button -->
+                <button id="btn-step-1" onclick="goToStep(2)" disabled class="btn-coral w-full py-3.5 rounded-2xl font-semibold text-base opacity-40 cursor-not-allowed mb-6 flex items-center justify-center gap-2">
+                    <span>Finish 5 Sit-ups First 🥺</span>
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 2: ANGER-MELTING METER (100% -> 0%)
+                 ========================================== -->
+            <section id="step-2" class="step-screen sorry-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Guide Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#d63453] flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 2 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-[#6b2637] leading-snug font-ui">
+                        <strong>EN:</strong> Customize the 4 Cute Peace Offerings (Chocolate, Hug, Food treat, etc.).<br>
+                        <strong>தமிழ்:</strong> கோபத்தை குறைக்கும் 4 க்யூட் சமாதான வரிகளை உங்கள் விருப்பப்படி மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase bg-pink-100 text-[#d63453] px-3 py-1 rounded-full mb-1">
+                    🌡️ Cool Down Meter
+                </span>
+                <h2 class="font-script text-3xl text-[#c92a49]">Melt Your Anger Away</h2>
+                <p class="text-xs text-[#7a3b4b] mt-0.5 mb-3">
+                    Tap all 4 peace offerings below to bring your anger from 100% to 0%!
+                </p>
+
+                <!-- Anger Thermometer Box -->
+                <div class="w-full bg-white rounded-2xl p-3.5 border-2 border-pink-200 shadow-inner mb-3">
+                    <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                        <span id="anger-mood-label" class="text-red-600 flex items-center gap-1">
+                            <span id="anger-emoji" class="text-lg">😤</span> Mood: Super Angry!
+                        </span>
+                        <span id="anger-percent" class="bg-red-100 text-red-600 px-2.5 py-0.5 rounded-full">100% Mad</span>
+                    </div>
+                    <div class="w-full h-4 bg-pink-50 rounded-full overflow-hidden border border-pink-200 p-0.5">
+                        <div id="anger-bar-fill" class="h-full bg-gradient-to-r from-red-500 via-orange-400 to-pink-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- 4 Peace Offering Buttons -->
+                <div class="grid grid-cols-2 gap-2.5 w-full mb-3">
+                    <button onclick="usePeaceOffering(0, this)" class="peace-btn bg-[#fff5f7] hover:bg-pink-100 border-2 border-pink-200 rounded-2xl p-3 flex flex-col items-center justify-center transition-all shadow-sm">
+                        <span class="text-2xl mb-1">🍫</span>
+                        <span id="offer-text-1" class="text-xs font-bold text-[#802338]">Favourite Chocolate</span>
+                        <span class="text-[10px] text-[#ff5c77] mt-0.5">-25% Anger</span>
+                    </button>
+
+                    <button onclick="usePeaceOffering(1, this)" class="peace-btn bg-[#fff5f7] hover:bg-pink-100 border-2 border-pink-200 rounded-2xl p-3 flex flex-col items-center justify-center transition-all shadow-sm">
+                        <span class="text-2xl mb-1">🫂</span>
+                        <span id="offer-text-2" class="text-xs font-bold text-[#802338]">10-Minute Tight Hug</span>
+                        <span class="text-[10px] text-[#ff5c77] mt-0.5">-25% Anger</span>
+                    </button>
+
+                    <button onclick="usePeaceOffering(2, this)" class="peace-btn bg-[#fff5f7] hover:bg-pink-100 border-2 border-pink-200 rounded-2xl p-3 flex flex-col items-center justify-center transition-all shadow-sm">
+                        <span class="text-2xl mb-1">🍟</span>
+                        <span id="offer-text-3" class="text-xs font-bold text-[#802338]">Food Treat On Me</span>
+                        <span class="text-[10px] text-[#ff5c77] mt-0.5">-25% Anger</span>
+                    </button>
+
+                    <button onclick="usePeaceOffering(3, this)" class="peace-btn bg-[#fff5f7] hover:bg-pink-100 border-2 border-pink-200 rounded-2xl p-3 flex flex-col items-center justify-center transition-all shadow-sm">
+                        <span class="text-2xl mb-1">🥺</span>
+                        <span id="offer-text-4" class="text-xs font-bold text-[#802338]">Cute Puppy Face</span>
+                        <span class="text-[10px] text-[#ff5c77] mt-0.5">-25% Anger</span>
+                    </button>
+                </div>
+
+                <p id="peace-response" class="font-hand text-xl text-[#c92a49] min-h-[28px] mb-3">
+                    Tap each box above to cool down... ✨
+                </p>
+
+                <!-- Raised Action Button -->
+                <button id="btn-step-2" onclick="goToStep(3)" disabled class="btn-coral w-full py-3.5 rounded-2xl font-semibold text-base opacity-40 cursor-not-allowed mb-6">
+                    Melt Anger to 0% First 🌡️
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 3: HAPPY MEMORY POLAROID & 3 PINKY PROMISES
+                 ========================================== -->
+            <section id="step-3" class="step-screen sorry-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Guide Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#d63453] flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 3 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-[#6b2637] leading-snug font-ui">
+                        <strong>EN:</strong> 1 Cute Couple/Bestie Photo + Caption & 3 Custom Pinky Promises.<br>
+                        <strong>தமிழ்:</strong> 1 அழகான போட்டோ மற்றும் 3 சத்தியம் (Pinky Promises) வரிகளை மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase bg-pink-100 text-[#d63453] px-3 py-1 rounded-full mb-1">
+                    🤙 My Pinky Promises
+                </span>
+                <h2 class="font-script text-3xl text-[#c92a49] mb-2">Let's Smile Like This Again</h2>
+
+                <!-- 1 Cute Polaroid Frame -->
+                <div class="bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-pink-100 transform -rotate-1 w-52 mb-3">
+                    <div class="w-full h-36 rounded-xl overflow-hidden bg-pink-50">
+                        <img id="sorry-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Happy Memory" class="w-full h-full object-cover">
+                    </div>
+                    <p id="sorry-photo-cap" class="font-hand text-xl text-[#802338] mt-2 leading-none">
+                        I miss your cute smile 💖
+                    </p>
+                </div>
+
+                <p class="text-[11px] font-semibold text-[#9e3148] mb-2">
+                    Tap all 3 promises to seal them with a Pinky Swear 🤙:
+                </p>
+
+                <!-- 3 Pinky Promise Pills -->
+                <div class="w-full space-y-2 mb-4 text-left">
+                    <div onclick="sealPromise(this)" class="promise-item cursor-pointer bg-[#fff5f7] border-2 border-pink-200 rounded-xl p-2.5 flex items-center justify-between transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">🤙</span>
+                            <p id="prom-1" class="text-xs font-semibold text-[#5e1f2e]">I will always listen to your feelings patiently.</p>
+                        </div>
+                        <span class="promise-badge text-[10px] bg-pink-200 text-[#802338] px-2 py-0.5 rounded-full font-bold shrink-0">Tap</span>
+                    </div>
+
+                    <div onclick="sealPromise(this)" class="promise-item cursor-pointer bg-[#fff5f7] border-2 border-pink-200 rounded-xl p-2.5 flex items-center justify-between transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">🤙</span>
+                            <p id="prom-2" class="text-xs font-semibold text-[#5e1f2e]">We will never go to sleep angry at each other.</p>
+                        </div>
+                        <span class="promise-badge text-[10px] bg-pink-200 text-[#802338] px-2 py-0.5 rounded-full font-bold shrink-0">Tap</span>
+                    </div>
+
+                    <div onclick="sealPromise(this)" class="promise-item cursor-pointer bg-[#fff5f7] border-2 border-pink-200 rounded-xl p-2.5 flex items-center justify-between transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-lg">🤙</span>
+                            <p id="prom-3" class="text-xs font-semibold text-[#5e1f2e]">More hugs, less ego, and endless love always.</p>
+                        </div>
+                        <span class="promise-badge text-[10px] bg-pink-200 text-[#802338] px-2 py-0.5 rounded-full font-bold shrink-0">Tap</span>
+                    </div>
+                </div>
+
+                <!-- Raised Action Button -->
+                <button id="btn-step-3" onclick="goToStep(4)" disabled class="btn-coral w-full py-3.5 rounded-2xl font-semibold text-base opacity-40 cursor-not-allowed mb-6">
+                    Seal All 3 Promises First 🤙
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 4: APOLOGY NOTE & RUNAWAY "STILL ANGRY" BUTTON
+                 ========================================== -->
+            <section id="step-4" class="step-screen sorry-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Guide Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left shadow-sm">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#d63453] flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 4 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-[#6b2637] leading-snug font-ui">
+                        <strong>EN:</strong> Your Heartfelt Apology Note, Sender Name & Patch-up Message.<br>
+                        <strong>தமிழ்:</strong> உங்கள் மனமார்ந்த மன்னிப்பு கடிதம் மற்றும் உங்கள் பெயர்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase bg-pink-100 text-[#d63453] px-3 py-1 rounded-full mb-1">
+                    💌 From My Heart
+                </span>
+                <h2 class="font-script text-3xl text-[#c92a49] mb-2">Please Forgive Me?</h2>
+
+                <!-- Lined Apology Letter -->
+                <div class="apology-paper w-full rounded-2xl p-4 text-left mb-4">
+                    <p id="apology-letter-body" class="font-hand text-2xl text-[#5e1f2e]">
+                        I never meant to hurt you or make you sad. Fighting with you feels terrible because you are my favorite person in the whole world. Please forgive my mistake and give me one tight hug? 🥺💖
+                    </p>
+                    <p id="apology-sender" class="font-script text-2xl text-right text-[#d63453] mt-1">
+                        — Yours Forever ❤️
+                    </p>
+                </div>
+
+                <!-- Interactive Forgiveness Question Box -->
+                <div id="forgive-prompt-box" class="w-full relative min-h-[120px] flex flex-col items-center justify-center mb-4">
+                    <p class="text-sm font-bold text-[#802338] mb-3">
+                        Are we okay now? Please click Forgive! 👇
+                    </p>
+                    
+                    <div class="flex items-center justify-center gap-3 w-full relative">
+                        <!-- Forgive Button (Grows!) -->
+                        <button id="forgive-yes-btn" onclick="acceptForgiveness()" class="btn-coral px-6 py-3.5 rounded-2xl font-bold text-base shadow-lg transition-all duration-300 z-20">
+                            Forgive & Hug 🫂💖
+                        </button>
+
+                        <!-- Runaway Still Angry Button -->
+                        <button id="still-angry-btn" onmouseover="dodgeAngryBtn()" onclick="dodgeAngryBtn()" class="bg-pink-100 text-[#802338] border-2 border-pink-300 px-4 py-3 rounded-2xl font-semibold text-xs transition-all duration-200 z-10">
+                            Still Angry 😤
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Patch-Up Official Celebration Box (Revealed on Forgive!) -->
+                <div id="patchup-success-box" class="hidden w-full bg-gradient-to-br from-[#fff0f4] to-[#ffe0e9] border-2 border-[#ff8da3] rounded-2xl p-4 mb-4 animate-bounce">
+                    <div class="text-4xl mb-1">🧸🫂💖</div>
+                    <h3 class="font-script text-3xl text-[#c92a49]">Yay! Patch-Up Official!</h3>
+                    <p class="text-xs text-[#6b2637] mt-1">
+                        Sending you 1,000 tight hugs and kisses right now! Take a screenshot and send it to me! 📸✨
+                    </p>
+                </div>
+
+                <!-- Order CTA inside Final Step -->
+                <button onclick="openCustomModal()" class="w-full py-3 rounded-2xl bg-[#381220] text-pink-100 font-ui font-semibold text-xs tracking-wide shadow-md hover:bg-[#4f192d] transition flex items-center justify-center gap-2 mb-4">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[#ff758f]"></i>
+                    <span>Want this Cute Sorry Website for ₹99? Customize Now</span>
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= STICKY BOTTOM ADMIN BAR ================= -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-pink-200 px-4 py-2.5 shadow-[0_-8px_25px_rgba(224,62,90,0.12)]">
+        <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#d63453] flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Pocket Impulse Deal
+                </span>
+                <span class="text-xs font-bold text-[#4a2531]">
+                    Cute Sorry Website • <span class="text-[#e03e5a] text-sm font-extrabold">Just ₹99</span> <span class="line-through text-gray-400 text-[10px]">₹249</span>
+                </span>
+            </div>
+
+            <button onclick="openCustomModal()" class="btn-coral px-4 py-2.5 rounded-xl font-ui font-bold text-xs flex items-center gap-2 shadow-md shrink-0">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Customize (மாற்றங்கள்) ₹99</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         ULTRA-LUXURY BESPOKE STUDIO MODAL (BILINGUAL: ENGLISH + தமிழ்)
+         ================================================================= -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden luxury-modal-backdrop flex items-center justify-center p-3 sm:p-4">
+        <div class="luxury-modal-box w-full max-w-lg rounded-3xl overflow-hidden flex flex-col max-h-[92vh] text-white font-ui">
+            
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-5 border-b border-pink-500/20 flex items-center justify-between bg-gradient-to-r from-[#2e0f22] to-[#1a0813]">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-r from-[#ff5c77] to-[#d63453] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            🧸 ₹99 Pocket Special
+                        </span>
+                        <span class="text-[11px] text-pink-300/80">3-Min Fast Delivery</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-1">
+                        Cute Sorry Studio <span class="text-pink-300 font-normal text-sm">| வடிவமைப்பு</span>
+                    </h3>
+                </div>
+                <button onclick="closeCustomModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-pink-200 transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- 3-Way Language Switcher -->
+            <div class="px-4 py-2.5 bg-[#12050d] border-b border-pink-500/15 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-pink-200/80 flex items-center gap-1">
+                    <i class="fa-solid fa-language text-pink-400"></i> Guide Language:
+                </span>
+                <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-pink-500/20">
+                    <button type="button" onclick="setModalLang('both')" id="lang-both" class="lang-pill-active text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        ✨ EN + தமிழ்
+                    </button>
+                    <button type="button" onclick="setModalLang('ta')" id="lang-ta" class="text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        🇮🇳 தமிழ் மட்டும்
+                    </button>
+                    <button type="button" onclick="setModalLang('en')" id="lang-en" class="text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        🇬🇧 English
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Form Body -->
+            <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4 flex-1">
+
+                <!-- STEP 01 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#ff8da3]">
+                            🧸 Step 01 • Teddy Sit-ups Screen
+                        </span>
+                        <span class="text-[10px] bg-pink-500/20 text-pink-200 px-2 py-0.5 rounded-full">Required</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label class="block text-xs text-pink-100 mb-1">
+                                <span class="m-en">Partner / Bestie's Cute Name</span>
+                                <span class="m-ta block text-[11px] text-pink-300/90">உங்கள் அன்பானவரின் செல்லப் பெயர் (எ.கா: Papa, Kutty, Ranjith)</span>
+                            </label>
+                            <input id="in-name" type="text" placeholder="e.g., Ammu / Papa / My Love" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 02 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#ff8da3]">
+                            🌡️ Step 02 • 4 Peace Offerings (Optional)
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">Cool Down Gifts</span>
+                    </div>
+                    <p class="m-ta text-[11px] text-pink-300/90 mb-2">கோபத்தை குறைக்கும் 4 க்யூட் ஆஃபர்கள் (காலியாக விட்டால் டெமோவில் உள்ளதே வரும்):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="in-offer1" type="text" placeholder="1. Favourite Chocolate 🍫" class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-offer2" type="text" placeholder="2. 10-Minute Tight Hug 🫂" class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-offer3" type="text" placeholder="3. Shawarma / Ice Cream Treat 🍟" class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-offer4" type="text" placeholder="4. Cute Puppy Face 🥺" class="luxury-input rounded-xl px-3 py-2 text-xs">
+                    </div>
+                </div>
+
+                <!-- STEP 03 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#ff8da3]">
+                            🤙 Step 03 • 1 Photo & 3 Pinky Promises
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">Memory + Vows</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div>
+                            <label class="block text-xs text-pink-100 mb-1">
+                                <span class="m-en">Photo Caption (Send 1 photo on WhatsApp after clicking order)</span>
+                                <span class="m-ta block text-[11px] text-pink-300/90">போட்டோவிற்கு கீழே வரும் வரி (போட்டோவை வாட்ஸ்அப்பில் அனுப்பலாம்)</span>
+                            </label>
+                            <input id="in-photocap" type="text" placeholder="e.g., I miss your cute smile 💖" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-pink-100 mb-1">
+                                <span class="m-en">Your 3 Pinky Promises (Optional)</span>
+                                <span class="m-ta block text-[11px] text-pink-300/90">நீங்கள் கொடுக்கும் 3 வாக்குறுதிகள்</span>
+                            </label>
+                            <input id="in-prom1" type="text" placeholder="Promise 1: I will always listen patiently" class="luxury-input w-full rounded-xl px-3 py-2 text-xs mb-1.5">
+                            <input id="in-prom2" type="text" placeholder="Promise 2: Never sleep angry at each other" class="luxury-input w-full rounded-xl px-3 py-2 text-xs mb-1.5">
+                            <input id="in-prom3" type="text" placeholder="Promise 3: More hugs and zero ego always" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 04 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#ff8da3]">
+                            💌 Step 04 • Heartfelt Apology Note & Song
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">Final Step</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label class="block text-xs text-pink-100 mb-1">
+                                <span class="m-en">Your Apology Message</span>
+                                <span class="m-ta block text-[11px] text-pink-300/90">உங்கள் மனமார்ந்த மன்னிப்பு கடிதம்</span>
+                            </label>
+                            <textarea id="in-letter" rows="3" placeholder="e.g., I never meant to hurt you da. Please forgive me and smile again..." class="luxury-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs text-pink-100 mb-1">
+                                    <span class="m-en">Your Name (Sender)</span>
+                                    <span class="m-ta block text-[11px] text-pink-300/90">இப்படிக்கு (உங்கள் பெயர்)</span>
+                                </label>
+                                <input id="in-sender" type="text" placeholder="e.g., Yours Forever, Karthik ❤️" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-pink-100 mb-1">
+                                    <span class="m-en">Background Song Choice</span>
+                                    <span class="m-ta block text-[11px] text-pink-300/90">பின்னணி பாடல் (Song Name)</span>
+                                </label>
+                                <input id="in-song" type="text" placeholder="e.g., Enna Solla Pogirai BGM / Default" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Sticky Footer -->
+            <div class="p-4 bg-[#12050d] border-t border-pink-500/25 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <button type="button" onclick="applyLivePreview()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-pink-200 text-xs font-semibold transition flex items-center justify-center gap-1.5 border border-pink-400/25">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Test Live Preview</span>
+                </button>
+
+                <button type="button" onclick="sendSorryOrderWhatsApp()" class="w-full sm:flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send Details & Order on WhatsApp (₹99)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        const ADMIN_WA = "917402425900";
+
+        /* --- Floating Cute Background --- */
+        function initFloaters() {
+            const container = document.getElementById('bg-floaters');
+            const items = ['🥺', '🧸', '💗', '🌸', '✨', '🩹', '💌'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'floater';
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 94 + 'vw';
+                el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                el.style.animationDuration = (6 + Math.random() * 5) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 11000);
+            }, 900);
+        }
+        initFloaters();
+
+        /* --- Audio Toggle --- */
+        let musicPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+
+        function toggleMusic() {
+            if (!musicPlaying) {
+                bgMusic.play().catch(() => {});
+                musicPlaying = true;
+                musicIcon.className = 'fa-solid fa-volume-high';
+            } else {
+                bgMusic.pause();
+                musicPlaying = false;
+                musicIcon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+
+        function ensureMusicPlays() {
+            if (!musicPlaying) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicIcon.className = 'fa-solid fa-volume-high';
+                }).catch(() => {});
+            }
+        }
+
+        /* --- Step Navigation --- */
+        function goToStep(stepNum) {
+            document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + stepNum).classList.add('active');
+
+            const dots = document.querySelectorAll('.step-dot');
+            dots.forEach((d, idx) => {
+                if (idx + 1 === stepNum) {
+                    d.className = 'step-dot w-5 h-2.5 rounded-full bg-[#ff5c77] transition-all duration-300';
+                } else if (idx + 1 < stepNum) {
+                    d.className = 'step-dot w-2.5 h-2.5 rounded-full bg-[#ff8da3] transition-all duration-300';
+                } else {
+                    d.className = 'step-dot w-2 h-2 rounded-full bg-pink-200 transition-all duration-300';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* --- Guide Banner Toggle --- */
+        let guidesVisible = true;
+        function toggleAllGuides() {
+            guidesVisible = !guidesVisible;
+            document.querySelectorAll('.custom-guide-banner').forEach(b => {
+                b.style.display = guidesVisible ? 'block' : 'none';
+            });
+            const btn = document.getElementById('guide-toggle-btn');
+            btn.innerHTML = guidesVisible 
+                ? '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Hide Info</span>'
+                : '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Edit Info</span>';
+        }
+
+        /* ==========================================
+           STEP 1: TEDDY SIT-UPS (THOPPUKARANAM)
+           ========================================== */
+        let situpCount = 0;
+        const situpLines = [
+            "1! I'm really sorry 🥺",
+            "2! My mistake, forgive me 😭",
+            "3! Look at my ears 🧸",
+            "4! Never doing it again 💗",
+            "5! Please smile now! 🌈✨"
+        ];
+
+        function doTeddySitup() {
+            ensureMusicPlays();
+            if (situpCount >= 5) return;
+
+            situpCount++;
+            const teddyWrap = document.getElementById('teddy-svg-wrap');
+            const popBadge = document.getElementById('situp-pop');
+
+            // Squat animation
+            teddyWrap.classList.add('teddy-squat');
+            setTimeout(() => teddyWrap.classList.remove('teddy-squat'), 220);
+
+            // Pop text
+            popBadge.classList.remove('hidden');
+            popBadge.innerText = situpLines[situpCount - 1];
+
+            // Update Progress
+            document.getElementById('situp-count').innerText = situpCount;
+            document.getElementById('situp-bar').style.width = (situpCount * 20) + '%';
+
+            if (situpCount === 5) {
+                // Transform Teddy to Happy!
+                document.getElementById('teddy-weather').innerText = '🌈✨';
+                document.getElementById('teddy-tears').style.display = 'none';
+                document.getElementById('teddy-mouth').setAttribute('d', 'M90 96 Q100 106 110 96');
+                teddyWrap.classList.add('teddy-happy-jump');
+
+                document.getElementById('situp-status').innerHTML = 'Yay! 5/5 Sit-ups Complete! 🧸💖';
+                
+                const btn1 = document.getElementById('btn-step-1');
+                btn1.disabled = false;
+                btn1.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn1.innerHTML = '<span>Cool Down Your Anger Next</span> <i class="fa-solid fa-arrow-right"></i>';
+
+                confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 } });
+            }
+        }
+
+        /* ==========================================
+           STEP 2: ANGER-MELTING METER
+           ========================================== */
+        let currentAnger = 100;
+        const peaceReplies = [
+            "Sweetness added! Anger dropping... 🍫💗",
+            "Warmest tight hug incoming! 🫂✨",
+            "Yay! Food treat is officially on me! 🍟🍕",
+            "How can you stay mad at this puppy face? 🥺🧸"
+        ];
+
+        function usePeaceOffering(idx, btnEl) {
+            if (btnEl.classList.contains('used-offer')) return;
+            btnEl.classList.add('used-offer', 'bg-pink-100', 'border-[#ff5c77]', 'scale-95');
+            btnEl.querySelector('span:last-child').innerText = '✓ Applied 💖';
+
+            currentAnger = Math.max(0, currentAnger - 25);
+            document.getElementById('anger-bar-fill').style.width = currentAnger + '%';
+            document.getElementById('anger-percent').innerText = currentAnger + '% Mad';
+            document.getElementById('peace-response').innerText = peaceReplies[idx];
+
+            const moodLabel = document.getElementById('anger-mood-label');
+            if (currentAnger === 75) {
+                moodLabel.innerHTML = '<span class="text-lg">😠</span> Mood: Still Hmph!';
+            } else if (currentAnger === 50) {
+                moodLabel.innerHTML = '<span class="text-lg">😒</span> Mood: Softening Up...';
+            } else if (currentAnger === 25) {
+                moodLabel.innerHTML = '<span class="text-lg">🤭</span> Mood: Hiding a Smile!';
+            } else if (currentAnger === 0) {
+                moodLabel.innerHTML = '<span class="text-lg">🥰</span> Mood: 100% Melted!';
+                moodLabel.className = 'text-emerald-600 flex items-center gap-1 font-bold';
+                document.getElementById('anger-percent').className = 'bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full';
+                document.getElementById('anger-percent').innerText = '0% Mad 💖';
+
+                const btn2 = document.getElementById('btn-step-2');
+                btn2.disabled = false;
+                btn2.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn2.innerHTML = '<span>Read My Pinky Promises</span> <i class="fa-solid fa-arrow-right"></i>';
+
+                confetti({ particleCount: 50, spread: 65, origin: { y: 0.65 } });
+            }
+        }
+
+        /* ==========================================
+           STEP 3: 3 PINKY PROMISES
+           ========================================== */
+        let sealedCount = 0;
+        function sealPromise(cardEl) {
+            if (cardEl.classList.contains('sealed')) return;
+            cardEl.classList.add('sealed', 'bg-pink-100/90', 'border-[#ff5c77]');
+            const badge = cardEl.querySelector('.promise-badge');
+            badge.innerText = 'Sealed 🤙💖';
+            badge.className = 'promise-badge text-[10px] bg-[#ff5c77] text-white px-2.5 py-0.5 rounded-full font-bold shrink-0';
+
+            sealedCount++;
+            if (sealedCount === 3) {
+                const btn3 = document.getElementById('btn-step-3');
+                btn3.disabled = false;
+                btn3.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn3.innerHTML = '<span>Open My Apology Note 💌</span> <i class="fa-solid fa-arrow-right"></i>';
+                confetti({ particleCount: 40, spread: 55, origin: { y: 0.65 } });
+            }
+        }
+
+        /* ==========================================
+           STEP 4: RUNAWAY "STILL ANGRY" & FORGIVENESS
+           ========================================== */
+        let angryDodgeCount = 0;
+        const angryPleas = [
+            "Pleeease 🥺",
+            "Don't click this 😭",
+            "I'll buy food! 🍕",
+            "Puppy eyes! 🧸",
+            "Click Forgive! 💖"
+        ];
+
+        function dodgeAngryBtn() {
+            angryDodgeCount++;
+            const angryBtn = document.getElementById('still-angry-btn');
+            const yesBtn = document.getElementById('forgive-yes-btn');
+
+            const randX = (Math.random() - 0.5) * 130;
+            const randY = (Math.random() - 0.5) * 65;
+            angryBtn.style.transform = `translate(${randX}px, ${randY}px) scale(0.9)`;
+            angryBtn.innerText = angryPleas[angryDodgeCount % angryPleas.length];
+
+            const newScale = Math.min(1.25, 1 + angryDodgeCount * 0.06);
+            yesBtn.style.transform = `scale(${newScale})`;
+        }
+
+        function acceptForgiveness() {
+            document.getElementById('forgive-prompt-box').classList.add('hidden');
+            document.getElementById('patchup-success-box').classList.remove('hidden');
+
+            confetti({
+                particleCount: 100,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        /* ==========================================
+           MODAL & WHATSAPP CONFIGURATOR
+           ========================================== */
+        function openCustomModal() {
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function setModalLang(mode) {
+            const enEls = document.querySelectorAll('.m-en');
+            const taEls = document.querySelectorAll('.m-ta');
+            ['both', 'ta', 'en'].forEach(k => {
+                document.getElementById('lang-' + k).className = (k === mode)
+                    ? 'lang-pill-active text-[10px] font-semibold px-2.5 py-1 rounded-lg transition'
+                    : 'text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition';
+            });
+
+            if (mode === 'both') {
+                enEls.forEach(e => e.style.display = 'inline');
+                taEls.forEach(e => e.style.display = 'block');
+            } else if (mode === 'ta') {
+                enEls.forEach(e => e.style.display = 'none');
+                taEls.forEach(e => e.style.display = 'block');
+            } else {
+                enEls.forEach(e => e.style.display = 'inline');
+                taEls.forEach(e => e.style.display = 'none');
+            }
+        }
+
+        function applyLivePreview() {
+            const name = document.getElementById('in-name').value.trim();
+            const o1 = document.getElementById('in-offer1').value.trim();
+            const o2 = document.getElementById('in-offer2').value.trim();
+            const o3 = document.getElementById('in-offer3').value.trim();
+            const o4 = document.getElementById('in-offer4').value.trim();
+            const cap = document.getElementById('in-photocap').value.trim();
+            const pr1 = document.getElementById('in-prom1').value.trim();
+            const pr2 = document.getElementById('in-prom2').value.trim();
+            const pr3 = document.getElementById('in-prom3').value.trim();
+            const letter = document.getElementById('in-letter').value.trim();
+            const sender = document.getElementById('in-sender').value.trim();
+
+            if (name) document.getElementById('p-name').innerText = name;
+            if (o1) document.getElementById('offer-text-1').innerText = o1;
+            if (o2) document.getElementById('offer-text-2').innerText = o2;
+            if (o3) document.getElementById('offer-text-3').innerText = o3;
+            if (o4) document.getElementById('offer-text-4').innerText = o4;
+            if (cap) document.getElementById('sorry-photo-cap').innerText = cap;
+            if (pr1) document.getElementById('prom-1').innerText = pr1;
+            if (pr2) document.getElementById('prom-2').innerText = pr2;
+            if (pr3) document.getElementById('prom-3').innerText = pr3;
+            if (letter) document.getElementById('apology-letter-body').innerText = letter;
+            if (sender) document.getElementById('apology-sender').innerText = '— ' + sender;
+
+            closeCustomModal();
+            goToStep(1);
+        }
+
+        function sendSorryOrderWhatsApp() {
+            const name = document.getElementById('in-name').value.trim() || "Cutie";
+            const o1 = document.getElementById('in-offer1').value.trim() || "Default Chocolate";
+            const o2 = document.getElementById('in-offer2').value.trim() || "Default Tight Hug";
+            const o3 = document.getElementById('in-offer3').value.trim() || "Default Food Treat";
+            const o4 = document.getElementById('in-offer4').value.trim() || "Default Puppy Face";
+            const cap = document.getElementById('in-photocap').value.trim() || "I miss your cute smile 💖";
+            const pr1 = document.getElementById('in-prom1').value.trim() || "Default Promise 1";
+            const pr2 = document.getElementById('in-prom2').value.trim() || "Default Promise 2";
+            const pr3 = document.getElementById('in-prom3').value.trim() || "Default Promise 3";
+            const letter = document.getElementById('in-letter').value.trim() || "Default Apology Letter";
+            const sender = document.getElementById('in-sender').value.trim() || "Yours Forever ❤️";
+            const song = document.getElementById('in-song').value.trim() || "Default Romantic Piano";
+
+            const msg = 
+`🧸 *NEW ORDER: CUTE SORRY WEBSITE (₹99)* 🧸
+----------------------------------
+✨ *Step 1 (Nickname):* ${name}
+
+🌡️ *Step 2 (4 Peace Offerings):*
+1. ${o1}
+2. ${o2}
+3. ${o3}
+4. ${o4}
+
+🤙 *Step 3 (Photo & 3 Promises):*
+• Photo Caption: ${cap}
+• Promise 1: ${pr1}
+• Promise 2: ${pr2}
+• Promise 3: ${pr3}
+
+💌 *Step 4 (Apology Letter):*
+"${letter}"
+• From: ${sender}
+• Song: ${song}
+----------------------------------
+📸 *I will send our 1 cute photo right here on WhatsApp!*`;
+
+            const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

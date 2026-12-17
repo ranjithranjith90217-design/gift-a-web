@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- User zoom disable pannradhu accessibility-ku nalladhu illa -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Gift A Web | Personalized Interactive Surprise Websites</title>
+  <meta name="description" content="Order personalized interactive surprise websites for love proposals, cute apologies and birthdays. Private unlisted delivery and WhatsApp ordering available.">
+  <meta name="theme-color" content="#050209">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://gift-a-web-off.netlify.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gift A Web | Gift An Emotion">
+  <meta property="og:description" content="Personalized interactive surprise websites for proposals, apologies and birthdays.">
+  <meta property="og:url" content="https://gift-a-web-off.netlify.app/">
+
+  <!-- Tailwind CDN: development/small sites-ku convenient -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Kavivanar&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    body.gate-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .font-royal-title {
+      font-family: "Cinzel Decorative", serif;
+    }
+
+    .font-calligraphy {
+      font-family: "Great Vibes", cursive;
+    }
+
+    .font-artistic {
+      font-family: "Philosopher", sans-serif;
+    }
+
+    .font-tamil {
+      font-family: "Kavivanar", cursive, sans-serif;
+    }
+
+    body.lang-en .t-ta,
+    body.lang-ta .t-en {
+      display: none !important;
+    }
+
+    body.lang-ta {
+      font-family: "Kavivanar", cursive, sans-serif;
+    }
+
+    body.lang-en {
+      font-family: "Philosopher", sans-serif;
+    }
+
+    .gold-gradient-text,
+    .rose-gradient-text,
+    .amber-gradient-text,
+    .sapphire-gradient-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-text {
+      background-image: linear-gradient(135deg, #fff3a1, #eab308 50%, #ca8a04);
+    }
+
+    .rose-gradient-text {
+      background-image: linear-gradient(135deg, #ffd1dc, #fb7185 50%, #e11d48);
+    }
+
+    .amber-gradient-text {
+      background-image: linear-gradient(135deg, #fef3c7, #f59e0b 50%, #d97706);
+    }
+
+    .sapphire-gradient-text {
+      background-image: linear-gradient(135deg, #bae6fd, #38bdf8 50%, #2563eb);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: .35; transform: scale(1); }
+      50% { opacity: .65; transform: scale(1.08); }
+    }
+
+    .animate-ambient-glow {
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+
+    .pavilion-love,
+    .pavilion-sorry,
+    .pavilion-bday,
+    .shield-box {
+      scroll-margin-top: 100px;
+    }
+
+    .pavilion-love {
+      background: radial-gradient(circle at top, rgba(225,29,72,.14), rgba(15,3,8,.96) 75%);
+      border: 2px solid rgba(244,63,94,.4);
+      box-shadow: 0 0 50px rgba(225,29,72,.15), inset 0 0 40px rgba(225,29,72,.08);
+    }
+
+    .pavilion-sorry {
+      background: radial-gradient(circle at top, rgba(245,158,11,.14), rgba(18,11,4,.96) 75%);
+      border: 2px solid rgba(245,158,11,.4);
+      box-shadow: 0 0 50px rgba(245,158,11,.15), inset 0 0 40px rgba(245,158,11,.08);
+    }
+
+    .pavilion-bday {
+      background: radial-gradient(circle at top, rgba(37,99,235,.14), rgba(4,8,20,.96) 75%);
+      border: 2px solid rgba(56,189,248,.4);
+      box-shadow: 0 0 50px rgba(37,99,235,.15), inset 0 0 40px rgba(37,99,235,.08);
+    }
+
+    .shield-box {
+      background: radial-gradient(circle at center, rgba(16,185,129,.1), rgba(5,20,15,.96) 80%);
+      border: 2px solid rgba(16,185,129,.45);
+      box-shadow: 0 0 40px rgba(16,185,129,.18);
+    }
+
+    .category-button-grid,
+    .mobile-utility-grid {
+      width: 100%;
+      max-width: 860px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mobile-utility-grid {
+      margin-top: 14px;
+    }
+
+    .clean-category-btn {
+      width: 100%;
+      min-height: 86px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr) 22px;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .clean-category-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .clean-category-btn:active,
+    .utility-btn:active {
+      transform: scale(.98);
+    }
+
+    .category-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .category-btn-content {
+      min-width: 0;
+    }
+
+    .category-btn-content strong {
+      display: block;
+      font-family: "Cinzel Decorative", serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    body.lang-ta .category-btn-content strong {
+      font-family: "Kavivanar", cursive;
+      font-size: 16px;
+    }
+
+    .category-btn-content small {
+      display: block;
+      font-size: 11px;
+      line-height: 1.5;
+      opacity: .75;
+      margin-top: 3px;
+    }
+
+    .love-category-btn {
+      color: #ffe4e9;
+      border: 1.5px solid rgba(244,63,94,.5);
+      background: linear-gradient(135deg, rgba(136,19,55,.75), rgba(28,4,14,.96));
+    }
+
+    .sorry-category-btn {
+      color: #fff1c7;
+      border: 1.5px solid rgba(245,158,11,.5);
+      background: linear-gradient(135deg, rgba(120,53,15,.75), rgba(30,14,4,.96));
+    }
+
+    .bday-category-btn {
+      color: #dff6ff;
+      border: 1.5px solid rgba(56,189,248,.5);
+      background: linear-gradient(135deg, rgba(30,64,175,.7), rgba(4,14,35,.96));
+    }
+
+    .all-category-btn {
+      color: #fff4bd;
+      border: 1.5px solid rgba(234,179,8,.45);
+      background: linear-gradient(135deg, rgba(113,63,18,.7), rgba(18,10,3,.96));
+    }
+
+    .love-category-btn.active-category-btn {
+      border-color: #fb7185;
+      box-shadow: 0 0 28px rgba(244,63,94,.35);
+    }
+
+    .sorry-category-btn.active-category-btn {
+      border-color: #fbbf24;
+      box-shadow: 0 0 28px rgba(245,158,11,.35);
+    }
+
+    .bday-category-btn.active-category-btn {
+      border-color: #38bdf8;
+      box-shadow: 0 0 28px rgba(56,189,248,.35);
+    }
+
+    .all-category-btn.active-category-btn {
+      border-color: #eab308;
+      box-shadow: 0 0 28px rgba(234,179,8,.35);
+    }
+
+    .utility-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .25s ease, filter .25s ease;
+    }
+
+    .utility-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .privacy-utility-btn {
+      color: #a7f3d0;
+      background: rgba(16,185,129,.14);
+      border: 1.5px solid rgba(16,185,129,.45);
+    }
+
+    .whatsapp-utility-btn {
+      color: #04130c;
+      background: linear-gradient(135deg, #4ade80, #2dd4bf);
+      border: 1.5px solid rgba(110,231,183,.8);
+      box-shadow: 0 0 22px rgba(16,185,129,.25);
+    }
+
+    #unboxing-curtain {
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+
+    #unboxing-curtain.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal-layer {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    .modal-layer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #fireflies-canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #000;
+      background: #fbbf24;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .category-button-grid,
+      .mobile-utility-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .clean-category-btn {
+        min-height: 80px;
+        padding: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="lang-en gate-open bg-[#050209] text-amber-50 min-h-screen selection:bg-amber-500 selection:text-black">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <noscript>
+    <style>
+      #unboxing-curtain { display: none !important; }
+      body { overflow: auto !important; }
+    </style>
+    <div style="position:relative;z-index:60;padding:12px;text-align:center;background:#fbbf24;color:#000;">
+      Language switching and WhatsApp ordering require JavaScript. Demo links remain available.
+    </div>
+  </noscript>
+
+  <canvas id="fireflies-canvas"
+          class="fixed inset-0 pointer-events-none z-0"
+          aria-hidden="true"></canvas>
+
+  <div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-rose-900/20 rounded-full blur-[140px] pointer-events-none animate-ambient-glow z-0"
+       aria-hidden="true"></div>
+  <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-amber-600/15 rounded-full blur-[140px] pointer-events-none animate-ambient-glow z-0"
+       style="animation-delay:3.5s"
+       aria-hidden="true"></div>
+
+  <!-- Language entrance -->
+  <div id="unboxing-curtain"
+       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050308]/98 backdrop-blur-2xl"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="gate-title">
+
+    <div class="max-w-xl w-full text-center relative z-10 p-8 sm:p-12 rounded-3xl border-2 border-amber-500/40 bg-gradient-to-b from-amber-950/40 via-black/80 to-black shadow-[0_0_80px_rgba(234,179,8,.25)]">
+
+      <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center shadow-[0_0_40px_rgba(234,179,8,.6)] animate-bounce"
+           aria-hidden="true">
+        <i class="fa-solid fa-gift text-4xl text-black"></i>
+      </div>
+
+      <p class="font-calligraphy text-2xl sm:text-3xl text-amber-300 mb-1">
+        Bespoke Digital Luxury
+      </p>
+
+      <h1 id="gate-title"
+          class="font-royal-title text-3xl sm:text-5xl font-black gold-gradient-text tracking-wider mb-4">
+        GIFT A WEB
+      </h1>
+
+      <p class="text-amber-200/80 text-sm sm:text-base font-artistic max-w-md mx-auto mb-8 leading-relaxed">
+        Choose your preferred language to explore our interactive surprise websites.
+        <span class="text-xs text-amber-400 font-tamil mt-2 block" lang="ta">
+          உங்கள் விருப்பமான மொழியை தேர்வு செய்து உள்ளே நுழையுங்கள்.
+        </span>
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
+        <button type="button"
+                id="gate-en"
+                onclick="enterStudioWithLang('en')"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 text-black font-royal-title font-bold text-sm tracking-wider shadow-[0_0_30px_rgba(234,179,8,.4)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+          <i class="fa-solid fa-crown mr-2" aria-hidden="true"></i>
+          Enter in English
+        </button>
+
+        <button type="button"
+                onclick="enterStudioWithLang('ta')"
+                class="w-full py-4 px-6 rounded-2xl bg-black/80 border-2 border-amber-500/60 text-amber-300 font-tamil font-bold text-base hover:bg-amber-500 hover:text-black hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                lang="ta">
+          <i class="fa-solid fa-gem mr-2" aria-hidden="true"></i>
+          தமிழில் நுழைய
+        </button>
+      </div>
+
+      <p class="text-[11px] text-amber-400/70 mt-8 tracking-wide uppercase font-artistic">
+        Unlisted customer links • WhatsApp: +91 74024 25900
+      </p>
+    </div>
+  </div>
+
+  <div id="site-shell">
+    <header class="sticky top-0 z-40 bg-[#07030e]/90 backdrop-blur-xl border-b border-amber-500/20 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 min-w-0" aria-label="Gift A Web home">
+        <span class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center shadow-[0_0_20px_rgba(234,179,8,.4)]"
+              aria-hidden="true">
+          <i class="fa-solid fa-gift text-black text-lg"></i>
+        </span>
+
+        <span class="min-w-0">
+          <span class="font-royal-title text-base sm:text-xl font-black gold-gradient-text tracking-wider block">
+            GIFT A WEB
+          </span>
+          <span class="text-[9px] uppercase tracking-widest text-amber-300/60 block font-artistic -mt-1">
+            Digital Surprise Studio
+          </span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0"
+           role="group"
+           aria-label="Choose language">
+        <button type="button"
+                id="btn-lang-en"
+                onclick="switchLang('en')"
+                aria-pressed="true"
+                class="px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-amber-500 text-black shadow-md cursor-pointer">
+          EN
+        </button>
+        <button type="button"
+                id="btn-lang-ta"
+                onclick="switchLang('ta')"
+                aria-pressed="false"
+                class="px-3.5 py-2 rounded-full text-xs font-tamil font-bold transition-all text-amber-300/80 cursor-pointer"
+                lang="ta">
+          தமிழ்
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content"
+          tabindex="-1"
+          class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12 pb-16 focus:outline-none">
+
+      <!-- Hero -->
+      <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10"
+               aria-labelledby="hero-title">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold tracking-wider uppercase mb-4">
+          <i class="fa-solid fa-shield-halved text-emerald-400" aria-hidden="true"></i>
+          <span class="t-en">Private Unlisted Delivery • Personal Customization</span>
+          <span class="t-ta font-tamil" lang="ta">ரகசிய லிங்க் டெலிவரி • தனிப்பயன் வடிவமைப்பு</span>
+        </div>
+
+        <h1 id="hero-title"
+            class="font-royal-title text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+          <span class="t-en">
+            Don’t Just Send A Gift.<br>
+            <span class="gold-gradient-text">Gift An Emotion.</span>
+          </span>
+          <span class="t-ta" lang="ta">
+            வெறும் பரிசளிக்காதீர்கள்.<br>
+            <span class="gold-gradient-text">உணர்வுகளை பரிசளியுங்கள்.</span>
+          </span>
+        </h1>
+
+        <p class="text-amber-200/80 text-sm sm:text-lg leading-relaxed font-artistic max-w-2xl mx-auto">
+          <span class="t-en">
+            Choose a category to explore full-screen demos and customize your surprise with photos, songs and secret messages.
+          </span>
+          <span class="t-ta font-tamil" lang="ta">
+            உங்களுக்கு பிடித்த பிரிவை தேர்ந்தெடுத்து முழுத்திரை டெமோக்களைப் பாருங்கள்!
+          </span>
+        </p>
+      </section>
+
+      <!-- Category menu -->
+      <section class="mb-12 sm:mb-16 p-4 sm:p-6 rounded-3xl bg-[#0b0414]/90 border border-amber-500/25 shadow-2xl"
+               aria-labelledby="category-title">
+
+        <div class="text-center mb-5">
+          <p class="font-calligraphy text-2xl text-amber-300">Choose Your Category</p>
+          <h2 id="category-title"
+              class="font-royal-title text-lg sm:text-2xl font-black gold-gradient-text">
+            <span class="t-en">Tap A Button To View Templates</span>
+            <span class="t-ta font-tamil" lang="ta">உங்களுக்கு தேவையான பிரிவை தொடுங்கள்</span>
+          </h2>
+        </div>
+
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
+
+        <div class="category-button-grid">
+          <button type="button"
+                  onclick="jumpToPavilion('pavilion-love', this)"
+                  aria-pressed="false"
+                  class="clean-category-btn love-category-btn">
+            <span class="category-icon" aria-hidden="true">💘</span>
+            <span class="category-btn-content">
+              <strong class="t-en">Love &amp; Proposals</strong>
+              <strong class="t-ta font-tamil" lang="ta">காதல் &amp; ப்ரொபோசல்</strong>
+              <small class="t-en">2 Romantic Demos (₹299 &amp; ₹499)</small>
+              <small class="t-ta font-tamil" lang="ta">காதல் ஆச்சரிய இணையதளங்கள்</small>
+            </span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button"
+                  onclick="jumpToPavilion('pavilion-sorry', this)"
+                  aria-pressed="false"
+                  class="clean-category-btn sorry-category-btn">
+            <span class="category-icon" aria-hidden="true">🧸</span>
+            <span class="category-btn-content">
+              <strong class="t-en">Cute Sorry — ₹99</strong>
+              <strong class="t-ta font-tamil" lang="ta">செல்ல மன்னிப்பு — ₹99</strong>
+              <small class="t-en">Pocket-friendly instant patch-up</small>
+              <small class="t-ta font-tamil" lang="ta">தோப்புகரணம் கரடி &amp; சமாதானம்</small>
+            </span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button"
+                  onclick="jumpToPavilion('pavilion-bday', this)"
+                  aria-pressed="false"
+                  class="clean-category-btn bday-category-btn">
+            <span class="category-icon" aria-hidden="true">🎂</span>
+            <span class="category-btn-content">
+              <strong class="t-en">Birthday Surprises</strong>
+              <strong class="t-ta font-tamil" lang="ta">பிறந்தநாள் ஆச்சரியம்</strong>
+              <small class="t-en">Live Age Timer &amp; Cake (₹299)</small>
+              <small class="t-ta font-tamil" lang="ta">பிறந்தநாள் கொண்டாட்ட இணையதளம்</small>
+            </span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <button type="button"
+                  onclick="jumpToPavilion('all', this)"
+                  aria-pressed="true"
+                  class="clean-category-btn all-category-btn active-category-btn">
+            <span class="category-icon" aria-hidden="true">✨</span>
+            <span class="category-btn-content">
+              <strong class="t-en">View All Creations</strong>
+              <strong class="t-ta font-tamil" lang="ta">அனைத்து டெமோக்களும்</strong>
+              <small class="t-en">Show all categories together</small>
+              <small class="t-ta font-tamil" lang="ta">எல்லா பிரிவுகளையும் ஒன்றாக பார்க்க</small>
+            </span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="mobile-utility-grid">
+          <button type="button"
+                  onclick="scrollToPrivacy()"
+                  class="utility-btn privacy-utility-btn">
+            <i class="fa-solid fa-shield-halved text-lg" aria-hidden="true"></i>
+            <span class="t-en">Photo Privacy &amp; Sharing Options</span>
+            <span class="t-ta font-tamil" lang="ta">புகைப்பட பாதுகாப்பு விவரம்</span>
+          </button>
+
+          <a id="direct-whatsapp"
+             href="https://wa.me/917402425900?text=Hi%20Gift%20A%20Web!%20I%20want%20to%20order%20a%20personalized%20surprise%20website."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="utility-btn whatsapp-utility-btn">
+            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+            <span class="t-en">Direct Chat on WhatsApp</span>
+            <span class="t-ta font-tamil" lang="ta">நேரடியாக வாட்ஸ்அப்பில் பேச</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Love pavilion -->
+      <section id="pavilion-love"
+               class="pavilion-love rounded-3xl p-5 sm:p-10 mb-14 sm:mb-20"
+               aria-labelledby="love-title">
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 pb-6 mb-8 border-b border-rose-500/30 text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(225,29,72,.6)]"
+               aria-hidden="true">💘</div>
+          <div>
+            <span class="px-3 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold uppercase tracking-wider">
+              Category 01 • Romance
+            </span>
+            <h2 id="love-title"
+                class="font-royal-title text-2xl sm:text-4xl font-black rose-gradient-text mt-1">
+              <span class="t-en">Love &amp; Proposal Websites</span>
+              <span class="t-ta font-tamil" lang="ta">காதல் &amp; ப்ரொபோசல் அரண்மனை</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="rounded-2xl bg-[#0c050d] border-2 border-rose-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30">
+                  Tier 1 • Proposal Lite
+                </span>
+                <span class="font-royal-title text-2xl font-black text-rose-400">₹299</span>
+              </div>
+
+              <a href="demos/love-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="block h-44 rounded-xl bg-gradient-to-br from-rose-950/90 via-black to-black border border-rose-500/30 mb-5 flex flex-col items-center justify-center p-4 text-center hover:border-rose-400 transition-colors">
+                <span class="text-4xl mb-2" aria-hidden="true">💓</span>
+                <h3 class="font-royal-title text-lg font-bold text-rose-200">
+                  The Heartbeat Proposal
+                </h3>
+                <p class="text-xs text-rose-300/80 mt-1">
+                  Heartbeat scanner, 3 Polaroids &amp; a runaway “NO” button.
+                </p>
+              </a>
+
+              <ul class="space-y-2.5 text-xs text-rose-100/90 mb-6">
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-fingerprint text-rose-400" aria-hidden="true"></i>
+                  <span class="t-en">Heartbeat touch scanner</span>
+                  <span class="t-ta font-tamil" lang="ta">இதய துடிப்பு கைரேகை பூட்டு</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-images text-rose-400" aria-hidden="true"></i>
+                  <span class="t-en">3 custom Polaroid photos</span>
+                  <span class="t-ta font-tamil" lang="ta">3 தனிப்பயன் புகைப்படங்கள்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-hand-holding-heart text-rose-400" aria-hidden="true"></i>
+                  <span class="t-en">Runaway “NO” button game</span>
+                  <span class="t-ta font-tamil" lang="ta">தப்பிக்கும் “NO” பட்டன் கேம்</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-rose-500/20">
+              <a href="demos/love-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 text-sm font-bold border border-rose-500/50 flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                <span class="t-en">Open Live Demo</span>
+                <span class="t-ta font-tamil" lang="ta">டெமோ பார்க்க ↗</span>
+              </a>
+
+              <button type="button"
+                      onclick="openHubCustomizer('love-1', 'The Heartbeat Proposal', 299)"
+                      class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 text-white text-sm font-bold shadow-[0_0_20px_rgba(244,63,94,.4)] flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span class="t-en">Customize &amp; Order (₹299)</span>
+                <span class="t-ta font-tamil" lang="ta">ஆர்டர் செய்ய (₹299)</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-[#0c050d] border-2 border-rose-400 p-5 sm:p-6 flex flex-col justify-between shadow-[0_0_35px_rgba(244,63,94,.25)]">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-rose-500/30 text-rose-200 text-xs font-bold border border-rose-400/50">
+                  Tier 2 • Luxury Bestseller
+                </span>
+                <span class="font-royal-title text-2xl font-black gold-gradient-text">₹499</span>
+              </div>
+
+              <a href="demos/love-2/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="block h-44 rounded-xl bg-gradient-to-br from-pink-950 via-rose-900/40 to-black border border-rose-400/40 mb-5 flex flex-col items-center justify-center p-4 text-center hover:border-pink-300 transition-colors">
+                <span class="text-4xl mb-2" aria-hidden="true">🏹💘</span>
+                <h3 class="font-calligraphy text-3xl text-pink-200 font-bold">
+                  Cupid’s Pink Lovebook
+                </h3>
+                <p class="text-xs text-rose-200/80 mt-1">
+                  Calligraphy, Cupid bow game &amp; Paris padlock.
+                </p>
+              </a>
+
+              <ul class="space-y-2.5 text-xs text-rose-100/90 mb-6">
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-wand-magic text-pink-400" aria-hidden="true"></i>
+                  <span class="t-en">Cupid’s golden bow &amp; arrow game</span>
+                  <span class="t-ta font-tamil" lang="ta">மன்மதன் அம்பு எறியும் கேம்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-lock text-pink-400" aria-hidden="true"></i>
+                  <span class="t-en">Paris love padlock &amp; rose petals</span>
+                  <span class="t-ta font-tamil" lang="ta">பாரிஸ் காதல் பூட்டு &amp; ரோஜா இதழ்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-feather text-pink-400" aria-hidden="true"></i>
+                  <span class="t-en">Royal love scroll &amp; kiss storm</span>
+                  <span class="t-ta font-tamil" lang="ta">காதல் மடல் &amp; முத்த மழை</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-rose-500/20">
+              <a href="demos/love-2/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 text-pink-200 text-sm font-bold border border-rose-400/60 flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                <span class="t-en">Open Live Demo</span>
+                <span class="t-ta font-tamil" lang="ta">டெமோ பார்க்க ↗</span>
+              </a>
+
+              <button type="button"
+                      onclick="openHubCustomizer('love-2', 'Cupids Pink Lovebook', 499)"
+                      class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-black font-black text-sm shadow-[0_0_20px_rgba(244,63,94,.5)] flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-crown" aria-hidden="true"></i>
+                <span class="t-en">Customize &amp; Order (₹499)</span>
+                <span class="t-ta font-tamil" lang="ta">ஆர்டர் செய்ய (₹499)</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-black/40 border border-dashed border-rose-500/30 p-6 flex flex-col items-center justify-center text-center opacity-75">
+            <div class="w-14 h-14 rounded-full bg-rose-950/60 border border-rose-500/30 flex items-center justify-center text-2xl mb-3"
+                 aria-hidden="true">✨</div>
+            <span class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-300 text-[10px] font-bold uppercase mb-2">
+              Tier 3 • Coming Soon
+            </span>
+            <h3 class="font-royal-title text-lg text-rose-200 font-bold mb-1">
+              Love In The Stars
+            </h3>
+            <p class="text-xs text-rose-300/60 max-w-xs">
+              3D night-sky constellations and a music experience.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sorry pavilion -->
+      <section id="pavilion-sorry"
+               class="pavilion-sorry rounded-3xl p-5 sm:p-10 mb-14 sm:mb-20"
+               aria-labelledby="sorry-title">
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 pb-6 mb-8 border-b border-amber-500/30 text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(245,158,11,.6)]"
+               aria-hidden="true">🧸</div>
+          <div>
+            <span class="px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+              Category 02 • Pocket Hit (₹99)
+            </span>
+            <h2 id="sorry-title"
+                class="font-royal-title text-2xl sm:text-4xl font-black amber-gradient-text mt-1">
+              <span class="t-en">Cute Sorry &amp; Patch-Up</span>
+              <span class="t-ta font-tamil" lang="ta">மன்னிப்பு &amp; சமாதான பூட்டிக்</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="rounded-2xl bg-[#0f0904] border-2 border-amber-400 p-5 sm:p-6 flex flex-col justify-between shadow-[0_0_35px_rgba(245,158,11,.2)]">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40">
+                  Instant Patch-Up
+                </span>
+                <span class="font-royal-title text-2xl font-black gold-gradient-text">₹99</span>
+              </div>
+
+              <a href="demos/sorry-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="block h-44 rounded-xl bg-gradient-to-br from-amber-950/90 via-black to-black border border-amber-500/30 mb-5 flex flex-col items-center justify-center p-4 text-center hover:border-amber-300 transition-colors">
+                <span class="text-4xl mb-2" aria-hidden="true">🥺🧸</span>
+                <h3 class="font-royal-title text-lg font-bold text-amber-200">
+                  The Cute Teddy Apology
+                </h3>
+                <p class="text-xs text-amber-300/80 mt-1">
+                  Thoppukaranam teddy, anger meter &amp; promises.
+                </p>
+              </a>
+
+              <ul class="space-y-2.5 text-xs text-amber-100/90 mb-6">
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-face-sad-tear text-amber-400" aria-hidden="true"></i>
+                  <span class="t-en">Teddy performs 5 Thoppukaranams</span>
+                  <span class="t-ta font-tamil" lang="ta">கரடி குட்டி தோப்புகரணம் போடும்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-temperature-arrow-down text-amber-400" aria-hidden="true"></i>
+                  <span class="t-en">Anger meter drops from 100% to 0%</span>
+                  <span class="t-ta font-tamil" lang="ta">கோபம் 100%-லிருந்து 0%-க்கு கரையும்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-heart-circle-check text-amber-400" aria-hidden="true"></i>
+                  <span class="t-en">Three promises &amp; an apology note</span>
+                  <span class="t-ta font-tamil" lang="ta">3 பிராமிஸ்கள் &amp; மன்னிப்பு மடல்</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-amber-500/20">
+              <a href="demos/sorry-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 text-sm font-bold border border-amber-500/50 flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                <span class="t-en">Open Live Demo</span>
+                <span class="t-ta font-tamil" lang="ta">டெமோ பார்க்க ↗</span>
+              </a>
+
+              <button type="button"
+                      onclick="openHubCustomizer('sorry-1', 'The Cute Teddy Apology', 99)"
+                      class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-black font-black text-sm shadow-[0_0_20px_rgba(245,158,11,.4)] flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span class="t-en">Customize &amp; Order (₹99)</span>
+                <span class="t-ta font-tamil" lang="ta">ஆர்டர் செய்ய (₹99)</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-black/40 border border-dashed border-amber-500/30 p-6 flex flex-col items-center justify-center text-center opacity-75">
+            <div class="w-14 h-14 rounded-full bg-amber-950/60 border border-amber-500/30 flex items-center justify-center text-2xl mb-3"
+                 aria-hidden="true">🕊️</div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 text-[10px] font-bold uppercase mb-2">
+              Tier 2 • Coming Soon
+            </span>
+            <h3 class="font-royal-title text-lg text-amber-200 font-bold mb-1">
+              Midnight Peace Treaty
+            </h3>
+            <p class="text-xs text-amber-300/60 max-w-xs">
+              Wax-sealed royal apology scroll with a memory slideshow.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Birthday pavilion -->
+      <section id="pavilion-bday"
+               class="pavilion-bday rounded-3xl p-5 sm:p-10 mb-14 sm:mb-20"
+               aria-labelledby="birthday-title">
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 pb-6 mb-8 border-b border-sky-500/30 text-center sm:text-left">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(56,189,248,.6)]"
+               aria-hidden="true">🎂</div>
+          <div>
+            <span class="px-3 py-0.5 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[10px] font-bold uppercase tracking-wider">
+              Category 03 • Celebrations
+            </span>
+            <h2 id="birthday-title"
+                class="font-royal-title text-2xl sm:text-4xl font-black sapphire-gradient-text mt-1">
+              <span class="t-en">Grand Birthday Surprises</span>
+              <span class="t-ta font-tamil" lang="ta">பிறந்தநாள் திருவிழா அரண்மனை</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="rounded-2xl bg-[#040816] border-2 border-sky-500/50 p-5 sm:p-6 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">
+                  Tier 1 • Milestone Special
+                </span>
+                <span class="font-royal-title text-2xl font-black text-sky-400">₹299</span>
+              </div>
+
+              <a href="demos/bday-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="block h-44 rounded-xl bg-gradient-to-br from-blue-950/90 via-black to-black border border-sky-500/30 mb-5 flex flex-col items-center justify-center p-4 text-center hover:border-sky-300 transition-colors">
+                <span class="text-4xl mb-2" aria-hidden="true">🎈🎂</span>
+                <h3 class="font-royal-title text-lg font-bold text-sky-200">
+                  The Milestone Celebration
+                </h3>
+                <p class="text-xs text-sky-300/80 mt-1">
+                  Live age timer, candle blowout &amp; confetti.
+                </p>
+              </a>
+
+              <ul class="space-y-2.5 text-xs text-sky-100/90 mb-6">
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-stopwatch text-sky-400" aria-hidden="true"></i>
+                  <span class="t-en">Live days-and-hours-on-Earth counter</span>
+                  <span class="t-ta font-tamil" lang="ta">பூமியில் வாழ்ந்த நாட்கள் லைவ் கவுண்டர்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-cake-candles text-sky-400" aria-hidden="true"></i>
+                  <span class="t-en">Interactive candle blowout</span>
+                  <span class="t-ta font-tamil" lang="ta">மெழுகுவர்த்தி அணைக்கும் கேம்</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i class="fa-solid fa-music text-sky-400" aria-hidden="true"></i>
+                  <span class="t-en">Birthday music &amp; Polaroid memories</span>
+                  <span class="t-ta font-tamil" lang="ta">பிறந்தநாள் இசை &amp; புகைப்பட கேலரி</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-4 border-t border-sky-500/20">
+              <a href="demos/bday-1/index.html"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="w-full py-3.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 text-sm font-bold border border-sky-500/50 flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                <span class="t-en">Open Live Demo</span>
+                <span class="t-ta font-tamil" lang="ta">டெமோ பார்க்க ↗</span>
+              </a>
+
+              <button type="button"
+                      onclick="openHubCustomizer('bday-1', 'The Milestone Celebration', 299)"
+                      class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 text-white text-sm font-bold shadow-[0_0_20px_rgba(56,189,248,.4)] flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span class="t-en">Customize &amp; Order (₹299)</span>
+                <span class="t-ta font-tamil" lang="ta">ஆர்டர் செய்ய (₹299)</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-black/40 border border-dashed border-sky-500/30 p-6 flex flex-col items-center justify-center text-center opacity-75">
+            <div class="w-14 h-14 rounded-full bg-blue-950/60 border border-sky-500/30 flex items-center justify-center text-2xl mb-3"
+                 aria-hidden="true">🎆</div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 text-[10px] font-bold uppercase mb-2">
+              Tier 2 • Coming Soon
+            </span>
+            <h3 class="font-royal-title text-lg text-sky-200 font-bold mb-1">
+              Golden Retro Arcade
+            </h3>
+            <p class="text-xs text-sky-300/60 max-w-xs">
+              Scratch-card gift reveals and virtual gift boxes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Honest privacy section -->
+      <section id="privacy-vault"
+               class="shield-box rounded-3xl p-5 sm:p-10 mb-14"
+               aria-labelledby="privacy-title">
+
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl"
+               aria-hidden="true">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <h2 id="privacy-title"
+              class="font-royal-title text-xl sm:text-3xl font-black text-emerald-300">
+            <span class="t-en">Your Photos, Your Control</span>
+            <span class="t-ta font-tamil" lang="ta">உங்கள் புகைப்படம், உங்கள் கட்டுப்பாடு</span>
+          </h2>
+
+          <p class="text-xs sm:text-sm text-emerald-200/80 mt-2 leading-relaxed">
+            <span class="t-en">
+              Personal surprises need clear privacy choices. Here are the available options:
+            </span>
+            <span class="t-ta font-tamil" lang="ta">
+              உங்கள் தனிப்பட்ட ஆச்சரியங்களுக்கு தெளிவான பாதுகாப்பு தேர்வுகள்:
+            </span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="p-5 rounded-2xl bg-black/60 border border-emerald-500/25">
+            <div class="text-emerald-400 text-xl mb-2" aria-hidden="true">
+              <i class="fa-solid fa-link"></i>
+            </div>
+            <h3 class="font-royal-title text-sm font-bold text-emerald-200 mb-1">
+              <span class="t-en">1. Unlisted Delivery</span>
+              <span class="t-ta font-tamil" lang="ta">1. பிரைவேட் லிங்க் டெலிவரி</span>
+            </h3>
+            <p class="text-xs text-emerald-100/75 leading-relaxed">
+              <span class="t-en">
+                Customer pages are not added to our public showroom. Ask about no-index and password options for additional privacy.
+              </span>
+              <span class="t-ta font-tamil" lang="ta">
+                வாடிக்கையாளர் பக்கங்கள் பொது காட்சியில் இடம்பெறாது. கூடுதல் பாதுகாப்பிற்கு Password ஆப்ஷன் பற்றி கேளுங்கள்.
+              </span>
+            </p>
+          </article>
+
+          <article class="p-5 rounded-2xl bg-black/60 border border-emerald-500/25">
+            <div class="text-emerald-400 text-xl mb-2" aria-hidden="true">
+              <i class="fa-solid fa-eye-slash"></i>
+            </div>
+            <h3 class="font-royal-title text-sm font-bold text-emerald-200 mb-1">
+              <span class="t-en">2. No Public Posting</span>
+              <span class="t-ta font-tamil" lang="ta">2. பொதுவில் பதிவிட மாட்டோம்</span>
+            </h3>
+            <p class="text-xs text-emerald-100/75 leading-relaxed">
+              <span class="t-en">
+                We will not showcase your personal photos or surprise page on social media without your permission.
+              </span>
+              <span class="t-ta font-tamil" lang="ta">
+                உங்கள் அனுமதியின்றி புகைப்படங்களையோ வெப்சைட்டையோ சோசியல் மீடியாவில் பதிவிட மாட்டோம்.
+              </span>
+            </p>
+          </article>
+
+          <article class="p-5 rounded-2xl bg-black/60 border border-emerald-500/25">
+            <div class="text-emerald-400 text-xl mb-2" aria-hidden="true">
+              <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="font-royal-title text-sm font-bold text-emerald-200 mb-1">
+              <span class="t-en">3. Deletion Requests</span>
+              <span class="t-ta font-tamil" lang="ta">3. நீக்குதல் கோரிக்கை</span>
+            </h3>
+            <p class="text-xs text-emerald-100/75 leading-relaxed">
+              <span class="t-en">
+                You can request deletion of your working files after delivery. Confirm the exact retention process before ordering.
+              </span>
+              <span class="t-ta font-tamil" lang="ta">
+                டெலிவரிக்குப் பிறகு உங்கள் working files நீக்க கோரிக்கை வைக்கலாம். நீக்குதல் செயல்முறையை ஆர்டர் செய்யும் முன் உறுதிப்படுத்துங்கள்.
+              </span>
+            </p>
+          </article>
+
+          <article class="p-5 rounded-2xl bg-black/60 border border-emerald-500/25">
+            <div class="text-emerald-400 text-xl mb-2" aria-hidden="true">
+              <i class="fa-solid fa-images"></i>
+            </div>
+            <h3 class="font-royal-title text-sm font-bold text-emerald-200 mb-1">
+              <span class="t-en">4. No-Photo Option</span>
+              <span class="t-ta font-tamil" lang="ta">4. போட்டோ இல்லாத ஆப்ஷன்</span>
+            </h3>
+            <p class="text-xs text-emerald-100/75 leading-relaxed">
+              <span class="t-en">
+                Prefer not to send real photos? Choose cartoons, illustrations, or a text-and-music design instead.
+              </span>
+              <span class="t-ta font-tamil" lang="ta">
+                சொந்த போட்டோ அனுப்ப விரும்பவில்லையா? Cartoon, Illustration அல்லது Text &amp; Music டிசைன் தேர்வு செய்யலாம்.
+              </span>
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-amber-500/20 bg-[#040108] py-12 px-4 text-center">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black shadow-lg"
+             aria-hidden="true">
+          <i class="fa-solid fa-crown text-xl"></i>
+        </div>
+
+        <h2 class="font-royal-title text-xl font-bold gold-gradient-text tracking-widest">
+          GIFT A WEB
+        </h2>
+
+        <p class="text-xs text-amber-200/60 max-w-md mx-auto">
+          <span class="t-en">
+            Personalized digital surprises with unlisted customer-link delivery.
+          </span>
+          <span class="t-ta font-tamil" lang="ta">
+            அன்போடும் தனிப்பயன் வடிவமைப்போடும் உருவாக்கப்படும் ஆச்சரிய இணையதளங்கள்.
+          </span>
+        </p>
+
+        <div class="pt-2 text-xs text-amber-400/90 font-mono">
+          WhatsApp Order &amp; Support:
+          <a href="https://wa.me/917402425900"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="underline hover:text-amber-200">
+            +91 74024 25900
+          </a>
+        </div>
+
+        <p class="text-[11px] text-amber-200/40">
+          © <span id="current-year"></span> Gift A Web
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Order modal -->
+  <div id="bespoke-modal"
+       class="modal-layer fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl"
+       role="dialog"
+       aria-modal="true"
+       aria-hidden="true"
+       aria-labelledby="modal-template-title"
+       inert>
+
+    <div class="max-w-lg w-full bg-[#0d0514] border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-[0_0_60px_rgba(234,179,8,.25)] relative text-amber-100">
+
+      <button type="button"
+              onclick="closeHubCustomizer()"
+              aria-label="Close order form"
+              class="absolute top-4 right-4 w-11 h-11 rounded-full text-amber-400 hover:text-amber-200 hover:bg-amber-500/10 text-xl cursor-pointer">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="text-center mb-6 pr-6">
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-royal-title tracking-widest uppercase">
+          Customize Your Surprise
+        </span>
+
+        <h2 id="modal-template-title"
+            class="font-royal-title text-xl sm:text-2xl font-bold gold-gradient-text mt-3">
+          Template Name
+        </h2>
+
+        <p class="text-xs text-amber-200/70 mt-2">
+          <span class="t-en">Enter your details to start the order on WhatsApp.</span>
+          <span class="t-ta font-tamil" lang="ta">WhatsApp-ல் ஆர்டர் தொடங்க விவரங்களை உள்ளிடுங்கள்.</span>
+        </p>
+      </div>
+
+      <form id="bespoke-order-form"
+            onsubmit="submitOrderToWhatsApp(event)"
+            class="space-y-4 text-xs">
+
+        <div>
+          <label for="cust-sender-name" class="block text-amber-300 font-bold mb-1">
+            <span class="t-en">Your Name *</span>
+            <span class="t-ta font-tamil" lang="ta">உங்கள் பெயர் *</span>
+          </label>
+          <input type="text"
+                 id="cust-sender-name"
+                 required
+                 maxlength="80"
+                 autocomplete="name"
+                 placeholder="e.g. Rahul"
+                 class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/30 text-amber-100 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label for="cust-receiver-name" class="block text-amber-300 font-bold mb-1">
+            <span class="t-en">Partner or Friend’s Name *</span>
+            <span class="t-ta font-tamil" lang="ta">பார்ட்னர்/நண்பர் பெயர் *</span>
+          </label>
+          <input type="text"
+                 id="cust-receiver-name"
+                 required
+                 maxlength="80"
+                 placeholder="e.g. Priya"
+                 class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/30 text-amber-100 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label for="cust-special-date" class="block text-amber-300 font-bold mb-1">
+            <span class="t-en">Special Date (Optional)</span>
+            <span class="t-ta font-tamil" lang="ta">முக்கிய தேதி (விருப்பம்)</span>
+          </label>
+          <input type="text"
+                 id="cust-special-date"
+                 maxlength="80"
+                 placeholder="Birthday or anniversary date"
+                 class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/30 text-amber-100 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label for="cust-secret-msg" class="block text-amber-300 font-bold mb-1">
+            <span class="t-en">Your Secret Message</span>
+            <span class="t-ta font-tamil" lang="ta">உங்கள் ரகசிய செய்தி</span>
+          </label>
+          <textarea id="cust-secret-msg"
+                    rows="3"
+                    maxlength="700"
+                    placeholder="Write your heartfelt message here..."
+                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-amber-500/30 text-amber-100 focus:border-amber-400 focus:outline-none resize-y"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 flex items-start gap-2 leading-relaxed">
+          <i class="fa-solid fa-shield-halved text-base mt-0.5" aria-hidden="true"></i>
+          <span>
+            <span class="t-en">
+              Photos and songs can be shared on WhatsApp after this step. Ask about deletion and password-protection options.
+            </span>
+            <span class="t-ta font-tamil" lang="ta">
+              புகைப்படம் மற்றும் பாடலை அடுத்த படியில் WhatsApp-ல் அனுப்பலாம். Delete/Password ஆப்ஷன்களை கேட்டுத் தெரிந்துகொள்ளுங்கள்.
+            </span>
+          </span>
+        </div>
+
+        <button type="submit"
+                class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-royal-title font-black text-sm tracking-wider shadow-[0_0_25px_rgba(16,185,129,.5)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
+          <span>
+            Send Order on WhatsApp (₹<span id="modal-template-price">0</span>)
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const WHATSAPP_PHONE = "917402425900";
+      const body = document.body;
+      const siteShell = document.getElementById("site-shell");
+      const modal = document.getElementById("bespoke-modal");
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let currentActiveTemplate = { id: "", name: "", price: 0 };
+      let lastFocusedElement = null;
+
+      const getScrollBehavior = () => motionQuery.matches ? "auto" : "smooth";
+
+      function setLanguage(lang, persist = true) {
+        const selected = lang === "ta" ? "ta" : "en";
+        const isTamil = selected === "ta";
+
+        body.classList.toggle("lang-ta", isTamil);
+        body.classList.toggle("lang-en", !isTamil);
+        document.documentElement.lang = selected;
+
+        const btnEn = document.getElementById("btn-lang-en");
+        const btnTa = document.getElementById("btn-lang-ta");
+
+        if (btnEn && btnTa) {
+          btnEn.setAttribute("aria-pressed", String(!isTamil));
+          btnTa.setAttribute("aria-pressed", String(isTamil));
+
+          btnEn.className =
+            "px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer " +
+            (!isTamil
+              ? "bg-amber-500 text-black shadow-md"
+              : "text-amber-300/80");
+
+          btnTa.className =
+            "px-3.5 py-2 rounded-full text-xs font-tamil font-bold transition-all cursor-pointer " +
+            (isTamil
+              ? "bg-amber-500 text-black shadow-md"
+              : "text-amber-300/80");
+        }
+
+        const directWhatsApp = document.getElementById("direct-whatsapp");
+        if (directWhatsApp) {
+          const message = isTamil
+            ? "வணக்கம் Gift A Web! எனக்கு ஒரு personalized surprise website ஆர்டர் செய்ய வேண்டும்."
+            : "Hi Gift A Web! I want to order a personalized surprise website.";
+
+          directWhatsApp.href =
+            `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem("giftAWebLanguage", selected);
+          } catch (_) {
+            // Storage unavailable-a irundhaalum language switch work aagum.
+          }
+        }
+      }
+
+      function trapFocus(container, event) {
+        if (event.key !== "Tab") return;
+
+        const focusable = [...container.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter(el => !el.hasAttribute("hidden") && el.offsetParent !== null);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      window.switchLang = function(lang) {
+        setLanguage(lang);
+      };
+
+      window.enterStudioWithLang = function(lang) {
+        const curtain = document.getElementById("unboxing-curtain");
+        if (!curtain || curtain.dataset.entered === "true") return;
+
+        curtain.dataset.entered = "true";
+        setLanguage(lang);
+
+        siteShell.inert = false;
+        siteShell.removeAttribute("inert");
+        body.classList.remove("gate-open");
+        curtain.classList.add("is-leaving");
+
+        window.setTimeout(() => {
+          curtain.hidden = true;
+        }, 550);
+
+        const main = document.getElementById("main-content");
+        if (main) main.focus({ preventScroll: true });
+
+        if (
+          !motionQuery.matches &&
+          typeof window.confetti === "function"
+        ) {
+          window.confetti({
+            particleCount: 45,
+            spread: 65,
+            origin: { y: 0.6 },
+            colors: ["#eab308", "#f43f5e", "#38bdf8"],
+            disableForReducedMotion: true
+          });
+        }
+      };
+
+      window.jumpToPavilion = function(targetId, clickedButton) {
+        const pavilionIds = [
+          "pavilion-love",
+          "pavilion-sorry",
+          "pavilion-bday"
+        ];
+
+        if (targetId !== "all" && !pavilionIds.includes(targetId)) return;
+
+        const showAll = targetId === "all";
+        const buttons = document.querySelectorAll(".clean-category-btn");
+
+        buttons.forEach(button => {
+          const isActive = button === clickedButton;
+          button.classList.toggle("active-category-btn", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+
+        pavilionIds.forEach(id => {
+          const section = document.getElementById(id);
+          if (section) section.hidden = !showAll && id !== targetId;
+        });
+
+        const status = document.getElementById("filter-status");
+        if (status) {
+          const isTamil = body.classList.contains("lang-ta");
+          status.textContent = showAll
+            ? (isTamil ? "எல்லா பிரிவுகளும் காட்டப்படுகின்றன." : "Showing all categories.")
+            : (isTamil ? "தேர்ந்தெடுத்த பிரிவு காட்டப்படுகிறது." : "Showing the selected category.");
+        }
+
+        const destination = document.getElementById(
+          showAll ? "pavilion-love" : targetId
+        );
+
+        if (destination) {
+          window.setTimeout(() => {
+            destination.scrollIntoView({
+              behavior: getScrollBehavior(),
+              block: "start"
+            });
+          }, 60);
+        }
+      };
+
+      window.scrollToPrivacy = function() {
+        const privacy = document.getElementById("privacy-vault");
+        if (privacy) {
+          privacy.scrollIntoView({
+            behavior: getScrollBehavior(),
+            block: "start"
+          });
+        }
+      };
+
+      window.openHubCustomizer = function(templateId, templateName, price) {
+        currentActiveTemplate = {
+          id: templateId,
+          name: templateName,
+          price: Number(price) || 0
+        };
+
+        lastFocusedElement = document.activeElement;
+
+        document.getElementById("modal-template-title").textContent = templateName;
+        document.getElementById("modal-template-price").textContent =
+          currentActiveTemplate.price.toLocaleString("en-IN");
+
+        modal.removeAttribute("inert");
+        modal.setAttribute("aria-hidden", "false");
+        modal.classList.add("is-open");
+
+        body.classList.add("modal-open");
+        siteShell.inert = true;
+
+        window.setTimeout(() => {
+          const firstInput = document.getElementById("cust-sender-name");
+          if (firstInput) firstInput.focus();
+        }, 50);
+      };
+
+      window.closeHubCustomizer = function() {
+        if (!modal.classList.contains("is-open")) return;
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        modal.setAttribute("inert", "");
+
+        body.classList.remove("modal-open");
+        siteShell.inert = false;
+        siteShell.removeAttribute("inert");
+
+        if (
+          lastFocusedElement &&
+          typeof lastFocusedElement.focus === "function"
+        ) {
+          lastFocusedElement.focus({ preventScroll: true });
+        }
+      };
+
+      window.submitOrderToWhatsApp = function(event) {
+        event.preventDefault();
+
+        const getValue = id => {
+          const element = document.getElementById(id);
+          return element ? element.value.trim() : "";
+        };
+
+        const sender = getValue("cust-sender-name");
+        const receiver = getValue("cust-receiver-name");
+        const date = getValue("cust-special-date") || "Not specified";
+        const message = getValue("cust-secret-msg") || "Will share details on chat";
+
+        if (!sender || !receiver) return;
+
+        const lines = [
+          "👑 *GIFT A WEB - NEW ORDER* 👑",
+          "",
+          `✨ *Template:* ${currentActiveTemplate.name} (₹${currentActiveTemplate.price})`,
+          `👤 *Sender:* ${sender}`,
+          `💖 *Receiver:* ${receiver}`,
+          `📅 *Special Date:* ${date}`,
+          `💌 *Message:* ${message}`,
+          "",
+          "Hi! I want to customize this surprise website."
+        ];
+
+        // User input-ai safely encode panrom; &, #, Tamil text, new lines break aagaathu.
+        const url =
+          `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+        window.closeHubCustomizer();
+
+        const orderLink = document.createElement("a");
+        orderLink.href = url;
+        orderLink.target = "_blank";
+        orderLink.rel = "noopener noreferrer";
+        document.body.appendChild(orderLink);
+        orderLink.click();
+        orderLink.remove();
+      };
+
+      // Backdrop click close
+      modal.addEventListener("click", event => {
+        if (event.target === modal) window.closeHubCustomizer();
+      });
+
+      // Keyboard handling: modal and entrance gate
+      document.addEventListener("keydown", event => {
+        if (modal.classList.contains("is-open")) {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            window.closeHubCustomizer();
+          } else {
+            trapFocus(modal, event);
+          }
+          return;
+        }
+
+        const curtain = document.getElementById("unboxing-curtain");
+        if (
+          curtain &&
+          !curtain.hidden &&
+          !curtain.classList.contains("is-leaving")
+        ) {
+          trapFocus(curtain, event);
+        }
+      });
+
+      // Restore previous language and lock background behind entrance gate.
+      let savedLanguage = "en";
+      try {
+        savedLanguage = localStorage.getItem("giftAWebLanguage") || "en";
+      } catch (_) {
+        savedLanguage = "en";
+      }
+
+      setLanguage(savedLanguage, false);
+      siteShell.inert = true;
+
+      window.setTimeout(() => {
+        const gateButton = document.getElementById("gate-en");
+        if (gateButton) gateButton.focus();
+      }, 80);
+
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+      // Optimized golden fireflies
+      if (!motionQuery.matches) {
+        const canvas = document.getElementById("fireflies-canvas");
+        const ctx = canvas ? canvas.getContext("2d") : null;
+
+        if (canvas && ctx) {
+          let width = 0;
+          let height = 0;
+          let particles = [];
+          let animationFrame = 0;
+          let resizeTimer;
+
+          function createParticles() {
+            const count = Math.min(
+              42,
+              Math.max(18, Math.floor(width / 35))
+            );
+
+            particles = Array.from({ length: count }, () => ({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              radius: Math.random() * 2 + 0.8,
+              dx: (Math.random() - 0.5) * 0.4,
+              dy: (Math.random() - 0.5) * 0.4,
+              opacity: Math.random() * 0.6 + 0.2
+            }));
+          }
+
+          function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            createParticles();
+          }
+
+          function drawFrame() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(particle => {
+              particle.x += particle.dx;
+              particle.y += particle.dy;
+
+              if (particle.x < 0) particle.x = width;
+              if (particle.x > width) particle.x = 0;
+              if (particle.y < 0) particle.y = height;
+              if (particle.y > height) particle.y = 0;
+
+              ctx.beginPath();
+              ctx.arc(
+                particle.x,
+                particle.y,
+                particle.radius,
+                0,
+                Math.PI * 2
+              );
+              ctx.fillStyle = `rgba(234,179,8,${particle.opacity})`;
+              ctx.fill();
+            });
+          }
+
+          function animate() {
+            drawFrame();
+            animationFrame = window.requestAnimationFrame(animate);
+          }
+
+          function startAnimation() {
+            if (!animationFrame && !document.hidden) {
+              animationFrame = window.requestAnimationFrame(animate);
+            }
+          }
+
+          function stopAnimation() {
+            if (animationFrame) {
+              window.cancelAnimationFrame(animationFrame);
+              animationFrame = 0;
+            }
+          }
+
+          resizeCanvas();
+          startAnimation();
+
+          window.addEventListener("resize", () => {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(resizeCanvas, 150);
+          }, { passive: true });
+
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stopAnimation();
+            else startAnimation();
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,633 @@
+/* ==========================================
+   BASE & DESIGN TOKENS
+========================================== */
+
+:root {
+    color-scheme: dark;
+
+    --page-bg: #090a0f;
+    --pink: #ec4899;
+    --purple: #8b5cf6;
+    --text: #ffffff;
+    --border-soft: rgba(255, 255, 255, 0.08);
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink) var(--page-bg);
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--page-bg);
+    color: var(--text);
+    overflow-x: hidden;
+    isolation: isolate;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+button {
+    touch-action: manipulation;
+}
+
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+img {
+    max-width: 100%;
+}
+
+
+::selection {
+    color: #090a0f;
+    background: #f9a8d4;
+}
+
+
+/* Keyboard users-ku clear focus indicator */
+:focus-visible {
+    outline: 3px solid rgba(236, 72, 153, 0.95);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: var(--page-bg);
+}
+
+
+::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border: 2px solid var(--page-bg);
+    border-radius: 999px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f472b6;
+}
+
+
+/* ==========================================
+   GLASS CARDS
+========================================== */
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-soft);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+.custom-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(236, 72, 153, 0.15) 0%,
+            rgba(139, 92, 246, 0.15) 100%
+        );
+    border: 1px solid rgba(236, 72, 153, 0.4);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Hover transforms desktop-ku mattum.
+   Touch devices-la sticky hover prevent aagum. */
+@media (hover: hover) and (pointer: fine) {
+    .glass-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(236, 72, 153, 0.4);
+        box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.22);
+    }
+
+
+    .custom-card:hover {
+        border-color: rgba(139, 92, 246, 0.65);
+        box-shadow: 0 0 30px rgba(139, 92, 246, 0.35);
+    }
+}
+
+
+/* backdrop-filter support illatha browsers-ku readable fallback */
+@supports not (backdrop-filter: blur(16px)) {
+    .glass-card {
+        background: rgba(25, 22, 34, 0.97);
+    }
+
+
+    .custom-card {
+        background:
+            linear-gradient(
+                135deg,
+                rgba(80, 25, 55, 0.97),
+                rgba(43, 30, 75, 0.97)
+            );
+    }
+}
+
+
+/* ==========================================
+   BACKGROUND GLOWING BLOBS
+========================================== */
+
+.blob {
+    position: fixed;
+    z-index: -1;
+    filter: blur(100px);
+    opacity: 0.32;
+    pointer-events: none;
+    transform: translateZ(0);
+}
+
+
+/* ==========================================
+   MODAL ANIMATION
+========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+.animate-fade-in {
+    animation: fadeIn 0.22s ease-out both;
+}
+
+
+/* ==========================================
+   CATEGORY BUTTON GRID
+========================================== */
+
+.category-menu {
+    width: 100%;
+}
+
+
+.category-button-grid {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+.clean-category-btn {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 88px;
+    padding: 16px 18px;
+
+    border-radius: 20px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 13px;
+
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+.clean-category-btn:active,
+.utility-btn:active {
+    transform: scale(0.98);
+}
+
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    font-size: 25px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.category-btn-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+.category-btn-content strong {
+    display: block;
+    font-family: "Cinzel Decorative", serif;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+body.lang-ta .category-btn-content strong {
+    font-family: "Kavivanar", cursive;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+.category-btn-content small {
+    display: block;
+    font-family: "Philosopher", sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    opacity: 0.72;
+    overflow-wrap: anywhere;
+}
+
+
+.clean-category-btn > i {
+    font-size: 12px;
+    opacity: 0.7;
+    transition: transform 0.25s ease;
+}
+
+
+/* Category colour themes */
+.love-category-btn {
+    color: #ffe4e9;
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(136, 19, 55, 0.7),
+            rgba(35, 5, 17, 0.95)
+        );
+}
+
+
+.love-category-btn.active-category-btn {
+    border-color: #fb7185;
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.28);
+}
+
+
+.sorry-category-btn {
+    color: #fff1c7;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(120, 53, 15, 0.72),
+            rgba(34, 17, 4, 0.95)
+        );
+}
+
+
+.sorry-category-btn.active-category-btn {
+    border-color: #fbbf24;
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+}
+
+
+.bday-category-btn {
+    color: #dff6ff;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 64, 175, 0.65),
+            rgba(4, 14, 35, 0.95)
+        );
+}
+
+
+.bday-category-btn.active-category-btn {
+    border-color: #38bdf8;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+
+.all-category-btn {
+    color: #fff4bd;
+    border: 1px solid rgba(234, 179, 8, 0.42);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(113, 63, 18, 0.65),
+            rgba(18, 10, 3, 0.95)
+        );
+}
+
+
+.all-category-btn.active-category-btn {
+    border-color: #eab308;
+    box-shadow: 0 0 28px rgba(234, 179, 8, 0.25);
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+    .clean-category-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+    }
+
+
+    .clean-category-btn:hover > i {
+        transform: translateX(4px);
+    }
+
+
+    .love-category-btn:hover {
+        border-color: #fb7185;
+        box-shadow: 0 0 28px rgba(244, 63, 94, 0.28);
+    }
+
+
+    .sorry-category-btn:hover {
+        border-color: #fbbf24;
+        box-shadow: 0 0 28px rgba(245, 158, 11, 0.28);
+    }
+
+
+    .bday-category-btn:hover {
+        border-color: #38bdf8;
+        box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+    }
+
+
+    .all-category-btn:hover {
+        border-color: #eab308;
+        box-shadow: 0 0 28px rgba(234, 179, 8, 0.25);
+    }
+}
+
+
+/* ==========================================
+   PRIVACY & WHATSAPP BUTTONS
+========================================== */
+
+.mobile-utility-grid {
+    width: 100%;
+    max-width: 850px;
+    margin: 15px auto 0;
+
+    /* Old CSS-la idhu missing */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+.utility-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    padding: 13px 16px;
+
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+.utility-btn i {
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+
+.privacy-utility-btn {
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.42);
+}
+
+
+.whatsapp-utility-btn {
+    color: #04130c;
+    background: linear-gradient(135deg, #4ade80, #2dd4bf);
+    border: 1px solid rgba(110, 231, 183, 0.7);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.25);
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+    .utility-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+    }
+
+
+    .privacy-utility-btn:hover {
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.18);
+    }
+
+
+    .whatsapp-utility-btn:hover {
+        box-shadow: 0 0 28px rgba(16, 185, 129, 0.38);
+    }
+}
+
+
+/* Smooth-scroll panna sticky header mela section pogama irukka */
+.pavilion-love,
+.pavilion-sorry,
+.pavilion-bday,
+.shield-box {
+    scroll-margin-top: 100px;
+}
+
+
+/* ==========================================
+   MOBILE CLEAN MODE
+========================================== */
+
+@media (max-width: 640px) {
+    .blob {
+        filter: blur(70px);
+        opacity: 0.25;
+    }
+
+
+    .category-button-grid,
+    .mobile-utility-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+
+    .clean-category-btn {
+        min-height: 82px;
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+
+    .category-menu {
+        padding: 18px 12px;
+        border: 1px solid rgba(234, 179, 8, 0.22);
+        border-radius: 24px;
+        background: rgba(8, 3, 14, 0.78);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+
+    .pavilion-love,
+    .pavilion-sorry,
+    .pavilion-bday,
+    .shield-box {
+        padding: 18px 14px !important;
+        border-radius: 24px !important;
+        margin-bottom: 32px !important;
+    }
+
+
+    .card-action-buttons {
+        grid-template-columns: 1fr !important;
+    }
+
+
+    .card-action-buttons a,
+    .card-action-buttons button {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+
+/* Small phones-la text/icon squeeze aagama irukka */
+@media (max-width: 380px) {
+    .clean-category-btn {
+        grid-template-columns: 44px minmax(0, 1fr) 16px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+
+    .category-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+
+    .category-btn-content strong {
+        font-size: 12px;
+    }
+
+
+    .category-btn-content small {
+        font-size: 10px;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP Celestial Odyssey | Gift A Web Demo 3</title>
+
+  <!-- Google Fonts: Cinzel, Great Vibes, Cormorant Garamond, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Custom VIP Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Romantic Piano Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Cosmic Ambient Layers -->
+  <div class="aurora-bg"></div>
+  <div class="stars-overlay"></div>
+  <div class="heartbeat-vignette"></div>
+
+  <!-- Fireworks Overlay Canvas (For Finale) -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Top Navigation & Audio Bar -->
+  <nav class="vip-topbar">
+    <a href="../../index.html" class="back-hub-btn">
+      <i class="fa-solid fa-arrow-left"></i> <span>Gift A Web Hub</span>
+    </a>
+
+    <div class="vip-badge-center">
+      <i class="fa-solid fa-crown"></i> VIP EDITION DEMO
+    </div>
+
+    <button id="audio-toggle" class="audio-btn" onclick="toggleAudio()">
+      <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+      <span id="audio-label">Music Off</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================== -->
+  <!-- SCREEN 0: 3D ORBITAL COSMIC ENTRANCE                  -->
+  <!-- ===================================================== -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-content">
+      <p class="cosmic-subtitle">A BESPOKE DIGITAL UNIVERSE</p>
+      <h1 class="cosmic-title">Written In The Stars</h1>
+      <p class="cosmic-poem">
+        "Out of billions of galaxies and trillions of moments,<br>
+        my favorite miracle will always be the day you were born."
+      </p>
+
+      <!-- 3D Orbital Rings Animation -->
+      <div class="orbital-scene" onclick="enterHub()">
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="orbit-ring ring-3"></div>
+        <div class="core-heart">
+          <i class="fa-solid fa-heart"></i>
+          <span>ENTER</span>
+        </div>
+      </div>
+
+      <p class="tap-hint">Tap the glowing core to begin the odyssey</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- SCREEN 1: THE 3-ROUTE CENTRAL HUB (YOU • MEE • WE)    -->
+  <!-- ===================================================== -->
+  <section id="screen-hub" class="screen">
+    <div class="hub-container">
+      <div class="hub-header">
+        <span class="chapter-tag">THE SACRED TRILOGY</span>
+        <h2>Three Dimensions of Us</h2>
+        <p>Explore each realm to unlock the final celestial surprise</p>
+      </div>
+
+      <div class="routes-grid">
+        <!-- ROUTE 1: YOU -->
+        <div class="route-card route-you" onclick="openRoute('you')">
+          <div class="route-glow"></div>
+          <div class="route-number">01</div>
+          <div class="route-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>YOU</h3>
+          <p class="route-desc">Your grace, our favorite snapshots, and a royal birthday letter written from the soul.</p>
+          <span class="route-action">Explore Realm <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- ROUTE 2: MEE -->
+        <div class="route-card route-mee" onclick="openRoute('mee')">
+          <div class="route-glow"></div>
+          <div class="route-number">02</div>
+          <div class="route-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+          <h3>MEE</h3>
+          <p class="route-desc">How my silent world transformed the moment your laughter became my favorite melody.</p>
+          <span class="route-action">Explore Realm <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <!-- ROUTE 3: WE -->
+        <div class="route-card route-we" onclick="openRoute('we')">
+          <div class="route-glow"></div>
+          <div class="route-badge">CLIMAX</div>
+          <div class="route-number">03</div>
+          <div class="route-icon"><i class="fa-solid fa-infinity"></i></div>
+          <h3>WE</h3>
+          <p class="route-desc">The 4-Lock Soul Vault, Live Galaxy Star Alignment, Cinema Memories & Forever Vow.</p>
+          <span class="route-action">Unlock Climax <i class="fa-solid fa-lock"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ROUTE 1: "YOU" (POLAROIDS, TRAITS & ROYAL LETTER)     -->
+  <!-- ===================================================== -->
+  <section id="route-you" class="screen">
+    <div class="realm-wrapper">
+      <button class="realm-back-btn" onclick="backToHub()">
+        <i class="fa-solid fa-chevron-left"></i> Back to Trilogy Hub
+      </button>
+
+      <div class="realm-header">
+        <span class="chapter-tag">CHAPTER I • THE MUSE</span>
+        <h2>Everything That Makes You Magic</h2>
+        <p>"If elegance had a face and kindness had a heartbeat, it would look exactly like you."</p>
+      </div>
+
+      <!-- Soul Metrics / Traits -->
+      <div class="traits-row">
+        <div class="trait-pill">
+          <span class="trait-val">100%</span>
+          <span class="trait-lbl">Purest Heart</span>
+        </div>
+        <div class="trait-pill">
+          <span class="trait-val">∞</span>
+          <span class="trait-lbl">Radiant Grace</span>
+        </div>
+        <div class="trait-pill">
+          <span class="trait-val">01</span>
+          <span class="trait-lbl">In A Billion</span>
+        </div>
+      </div>
+
+      <!-- Aesthetic Polaroid Gallery -->
+      <h3 class="section-sub-heading">Captured Moments of Grace</h3>
+      <div class="polaroid-grid">
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Memory 1">
+          <p class="polaroid-caption">That Effortless Glow ✨</p>
+        </div>
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Memory 2">
+          <p class="polaroid-caption">Eyes Full of Stars 🌙</p>
+        </div>
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Memory 3">
+          <p class="polaroid-caption">My Favorite Smile ❤️</p>
+        </div>
+      </div>
+
+      <!-- The Royal Birthday Letter (Universal Poetic English) -->
+      <div class="royal-letter-card">
+        <div class="letter-wax-badge"><i class="fa-solid fa-crown"></i></div>
+        <span class="letter-epigraph">A LETTER FOR YOUR SPECIAL DAY</span>
+        <h3 class="letter-salutation">To The Queen of My World,</h3>
+        
+        <div class="letter-body">
+          <p>
+            Have you ever wondered what you look like through my eyes? You are not just someone I love—you are the calm inside my storms, the warmth in my coldest winters, and the quiet prayer my heart whispered before I even knew your name.
+          </p>
+          <p>
+            I adore every little detail that makes you who you are. The way your eyes light up when you talk about the things you love, that adorable little frown when you pretend to be upset with me, and the effortless kindness you show to everyone around you.
+          </p>
+          <p>
+            Today, the universe celebrates the day its brightest star was born. May this year bring you endless laughter, dreams that blossom into reality, and the unshakable certainty that you will never walk alone as long as I am breathing.
+          </p>
+        </div>
+
+        <div class="letter-signature">
+          <span>Forever & Always Yours,</span>
+          <strong>Your Devoted Partner ♥</strong>
+        </div>
+      </div>
+
+      <div class="realm-footer-nav">
+        <button class="next-realm-btn" onclick="openRoute('mee')">
+          Continue to Chapter II: MEE <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ROUTE 2: "MEE" (THE SENDER'S CONFESSION & TIMELINE)   -->
+  <!-- ===================================================== -->
+  <section id="route-mee" class="screen">
+    <div class="realm-wrapper">
+      <button class="realm-back-btn" onclick="backToHub()">
+        <i class="fa-solid fa-chevron-left"></i> Back to Trilogy Hub
+      </button>
+
+      <div class="realm-header">
+        <span class="chapter-tag">CHAPTER II • THE MIRROR</span>
+        <h2>Who I Became Because of You</h2>
+        <p>"I didn't just fall in love with you; I fell in love with the version of myself I found beside you."</p>
+      </div>
+
+      <!-- 4 Emotional Confession Cards -->
+      <div class="confession-timeline">
+        <div class="confession-card">
+          <div class="confession-step">I</div>
+          <h4>Before Our Paths Crossed</h4>
+          <p>
+            I used to move through life on autopilot—guarding my heart behind quiet walls, never realizing that a single person could feel like home.
+          </p>
+        </div>
+
+        <div class="confession-card">
+          <div class="confession-step">II</div>
+          <h4>The Shift Within My Soul</h4>
+          <p>
+            Then came your voice. Suddenly, ordinary days began to sparkle. Even after the longest, most exhausting hours, one message from you was enough to heal everything.
+          </p>
+        </div>
+
+        <div class="confession-card">
+          <div class="confession-step">III</div>
+          <h4>My Favorite Weakness</h4>
+          <p>
+            With the whole world I can be strong and unyielding, yet one gentle look from you melts every defense I have. Your happiness is my only priority.
+          </p>
+        </div>
+
+        <div class="confession-card">
+          <div class="confession-step">IV</div>
+          <h4>My Silent Vow</h4>
+          <p>
+            Even if time rewrote the universe a thousand times over, my soul would still search every crowded constellation just to find its way back to you.
+          </p>
+        </div>
+      </div>
+
+      <!-- Poetic Quote Banner -->
+      <div class="poetic-banner">
+        <i class="fa-solid fa-quote-left"></i>
+        <p>You are the poem I never knew how to write, and this life is the story I always wanted to tell with you.</p>
+      </div>
+
+      <div class="realm-footer-nav">
+        <button class="next-realm-btn gold-btn" onclick="openRoute('we')">
+          Enter Final Climax: WE <i class="fa-solid fa-key"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- ROUTE 3: "WE" (SOUL VAULT -> GALAXY -> PROPOSAL)      -->
+  <!-- ===================================================== -->
+  <section id="route-we" class="screen">
+    <div class="realm-wrapper">
+      <button class="realm-back-btn" onclick="backToHub()">
+        <i class="fa-solid fa-chevron-left"></i> Back to Trilogy Hub
+      </button>
+
+      <!-- SUB-STAGE 3.1: THE 4-SWITCH SOUL VAULT + BIOMETRIC SCAN -->
+      <div id="we-stage-vault" class="we-substage active">
+        <div class="realm-header">
+          <span class="chapter-tag">CHAPTER III • THE SANCTUARY</span>
+          <h2>The Biometric Soul Vault</h2>
+          <p>Engage all 4 sacred locks and hold the biometric sensor to align our stars.</p>
+        </div>
+
+        <div class="vault-switches-grid">
+          <div class="vault-switch-item" id="v-item-1" onclick="toggleVaultSwitch(1)">
+            <div class="v-info">
+              <span class="v-num">LOCK 01</span>
+              <h4>The First Spark</h4>
+              <p>The unforgettable moment destiny introduced us</p>
+            </div>
+            <div class="v-toggle" id="v-toggle-1"><div class="v-knob"></div></div>
+          </div>
+
+          <div class="vault-switch-item" id="v-item-2" onclick="toggleVaultSwitch(2)">
+            <div class="v-info">
+              <span class="v-num">LOCK 02</span>
+              <h4>Midnight Whispers</h4>
+              <p>Every late-night conversation when the world was asleep</p>
+            </div>
+            <div class="v-toggle" id="v-toggle-2"><div class="v-knob"></div></div>
+          </div>
+
+          <div class="vault-switch-item" id="v-item-3" onclick="toggleVaultSwitch(3)">
+            <div class="v-info">
+              <span class="v-num">LOCK 03</span>
+              <h4>Unconditional Grace</h4>
+              <p>Standing beside each other through every storm and smile</p>
+            </div>
+            <div class="v-toggle" id="v-toggle-3"><div class="v-knob"></div></div>
+          </div>
+
+          <div class="vault-switch-item" id="v-item-4" onclick="toggleVaultSwitch(4)">
+            <div class="v-info">
+              <span class="v-num">LOCK 04</span>
+              <h4>The Eternity Promise</h4>
+              <p>Holding hands from this birthday until our hair turns silver</p>
+            </div>
+            <div class="v-toggle" id="v-toggle-4"><div class="v-knob"></div></div>
+          </div>
+        </div>
+
+        <!-- Biometric Fingerprint Scanner Gate -->
+        <div class="biometric-box">
+          <div class="fingerprint-ring-wrap">
+            <svg class="fp-svg" width="130" height="130">
+              <circle cx="65" cy="65" r="56" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="none" />
+              <circle id="fp-progress" cx="65" cy="65" r="56" stroke="#f59e0b" stroke-width="4" fill="none" stroke-dasharray="352" stroke-dashoffset="352" stroke-linecap="round" />
+            </svg>
+            <button id="fp-btn" class="fp-core-btn" disabled>
+              <i class="fa-solid fa-fingerprint"></i>
+            </button>
+          </div>
+          <p id="fp-status" class="fp-status-text">Engage all 4 locks above to activate scanner</p>
+        </div>
+      </div>
+
+      <!-- SUB-STAGE 3.2: INTERACTIVE GALAXY STAR TEXT ALIGNMENT -->
+      <div id="we-stage-galaxy" class="we-substage">
+        <div class="realm-header">
+          <span class="chapter-tag">CELESTIAL ALIGNMENT</span>
+          <h2>Watch The Stars Speak</h2>
+          <p>Every particle of light in this galaxy is aligning for your birthday...</p>
+        </div>
+
+        <div class="galaxy-canvas-frame">
+          <canvas id="galaxy-canvas" width="700" height="340"></canvas>
+          <div class="galaxy-caption" id="galaxy-status-caption">Aligning cosmic dust...</div>
+        </div>
+
+        <div class="galaxy-actions">
+          <button class="replay-stars-btn" onclick="startGalaxySequence()">
+            <i class="fa-solid fa-rotate-right"></i> Replay Star Alignment
+          </button>
+          <button id="to-proposal-btn" class="next-realm-btn gold-btn" onclick="showProposalStage()">
+            Reveal Our Final Promise <i class="fa-solid fa-heart"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-STAGE 3.3: CINEMA MEMORY & RUNAWAY PROPOSAL -->
+      <div id="we-stage-proposal" class="we-substage">
+        <div class="realm-header">
+          <span class="chapter-tag">THE GRAND FINALE</span>
+          <h2>One Question For Eternity</h2>
+        </div>
+
+        <!-- Romantic Cinema Video Frame -->
+        <div class="cinema-video-box">
+          <video id="couple-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-couple-watching-the-sunset-together-41404-large.mp4" type="video/mp4">
+          </video>
+          <div class="video-overlay-caption">
+            <span><i class="fa-solid fa-film"></i> Our Forever Story</span>
+          </div>
+        </div>
+
+        <!-- The Proposal Card -->
+        <div class="proposal-glass-card">
+          <div class="proposal-heart-icon"><i class="fa-solid fa-heart"></i></div>
+          <h3>Will You Be My Forever?</h3>
+          <p>
+            "On your birthday and on every sunrise that follows, will you stay by my side and let me love you through every chapter of life?"
+          </p>
+
+          <p id="dodge-tease-msg" class="dodge-tease">Choose your answer below ✨</p>
+
+          <div class="proposal-btn-arena">
+            <button class="yes-forever-btn" onclick="triggerFinaleCredits()">
+              YES, FOREVER & ALWAYS! ❤️
+            </button>
+            <button id="no-dodge-btn" class="no-runaway-btn" onmouseover="dodgeNoBtn()" onclick="dodgeNoBtn()">
+              No 🙈
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- SCREEN 4: HOLLYWOOD ROLLING END CREDITS               -->
+  <!-- ===================================================== -->
+  <div id="credits-overlay" class="credits-modal">
+    <button class="close-credits-btn" onclick="closeCreditsModal()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="credits-scroll-wrapper">
+      <div id="credits-roller" class="credits-content">
+        <span class="c-tag">A CELESTIAL ORIGINAL PRODUCTION</span>
+        <h1 class="c-main-title">HAPPY BIRTHDAY, MY LOVE</h1>
+
+        <div class="c-block">
+          <span>STARRING IN THE LEAD ROLE</span>
+          <h3>The Queen of My Heart</h3>
+        </div>
+
+        <div class="c-block">
+          <span>WRITTEN, DIRECTED & CHERISHED BY</span>
+          <h3>Your Forever Partner</h3>
+        </div>
+
+        <div class="c-block">
+          <span>CINEMATOGRAPHY & MEMORIES</span>
+          <h3>Every Moment We Shared Together</h3>
+        </div>
+
+        <div class="c-block">
+          <span>ORIGINAL SOUNDTRACK</span>
+          <h3>The Rhythm of Two Heartbeats</h3>
+        </div>
+
+        <div class="c-block">
+          <span>RELEASE DATE & RUNTIME</span>
+          <h3>Today, Tomorrow & For All Eternity</h3>
+        </div>
+
+        <div class="c-quote">
+          "No matter how many birthdays pass, you will always be the best thing that ever happened to my world."
+        </div>
+
+        <!-- Customer Conversion Card at the end of Credits -->
+        <div class="c-cta-box">
+          <p class="c-cta-sub">POWERED BY GIFT A WEB</p>
+          <h4>Want this exact VIP website customized with your partner's photos, videos, and love letter?</h4>
+          <a href="https://wa.me/917402425900?text=Hi%20Gift%20A%20Web!%20I%20just%20experienced%20the%20VIP%20Birthday%20Demo%203%20(₹899)%20and%20I%20want%20to%20order%20this%20customized%20for%20my%20partner!" target="_blank" class="c-whatsapp-btn">
+            <i class="fa-brands fa-whatsapp"></i> Customize This VIP Site (₹899)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- STICKY DEMO FOOTER BAR FOR CUSTOMERS                  -->
+  <!-- ===================================================== -->
+  <footer class="demo-promo-footer">
+    <div class="promo-left">
+      <span class="promo-tier">VIP SHOWSTOPPER TIER • ₹899</span>
+      <p>Includes 3 Realms, Photo Gallery, Star Name Alignment & Video</p>
+    </div>
+    <a href="https://wa.me/917402425900?text=Hi%20Gift%20A%20Web!%20I%20loved%20the%20VIP%20Birthday%20Demo%203%20(₹899).%20I%20want%20to%20book%20this%20for%20my%20special%20someone!" target="_blank" class="promo-order-btn">
+      <i class="fa-brands fa-whatsapp"></i> Order Now (₹899)
+    </a>
+  </footer>
+
+  <!-- Main VIP Script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupid's Pink Lovebook 💘 | Gift A Web</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Romantic Handwriting & Clean UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Dancing Script', cursive;
+      background: radial-gradient(circle at 50% 15%, #6e0d38 0%, #38051b 50%, #1a020c 100%);
+      color: #fff0f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-royal-script { font-family: 'Great Vibes', cursive; }
+    .font-diary { font-family: 'Dancing Script', cursive; }
+    .font-signature { font-family: 'Sacramento', cursive; }
+    .font-poetic { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .font-ui { font-family: 'Outfit', sans-serif; } /* Used only for Customer Admin Guide & Form so Tamil & English read crystal clear */
+
+    /* Ambient Pink Glows */
+    .pink-aura {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 42, 117, 0.35) 0%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Falling Rose Petals */
+    .rose-petal {
+      position: fixed;
+      top: -10vh;
+      background: linear-gradient(135deg, #ff4d8d, #ff99be);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow: 0 0 10px rgba(255, 77, 141, 0.5);
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-5vh) rotate(0deg) translateX(0px); opacity: 0; }
+      15% { opacity: 0.85; }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+      100% { transform: translateY(108vh) rotate(360deg) translateX(-20px); opacity: 0; }
+    }
+
+    /* Pink Velvet Glass Card */
+    .pink-velvet-card {
+      background: linear-gradient(160deg, rgba(110, 14, 55, 0.78) 0%, rgba(48, 5, 24, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 133, 179, 0.45);
+      box-shadow: 
+        0 20px 55px rgba(20, 0, 10, 0.85),
+        0 0 40px rgba(255, 42, 117, 0.3),
+        inset 0 0 25px rgba(255, 182, 210, 0.15);
+    }
+
+    /* Chapter Transitions */
+    .love-chapter {
+      display: none;
+      animation: dreamyFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .love-chapter.active {
+      display: flex;
+    }
+    @keyframes dreamyFade {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Customer Editable Hint Box */
+    .custom-hint-box {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(255, 42, 117, 0.18));
+      border: 1px dashed rgba(253, 230, 138, 0.6);
+    }
+
+    /* Cupid Target & Arrow */
+    @keyframes swayTarget {
+      0%, 100% { transform: translateX(-28px) translateY(0px) scale(1); }
+      50% { transform: translateX(28px) translateY(-8px) scale(1.08); }
+    }
+    .cupid-target-heart {
+      animation: swayTarget 2.6s infinite ease-in-out;
+    }
+    .cupid-target-heart.hit {
+      animation: none !important;
+      transform: scale(1.25) !important;
+      filter: drop-shadow(0 0 30px #ff2a75);
+    }
+    #cupidArrow {
+      transition: transform 0.38s cubic-bezier(0.12, 0.8, 0.25, 1);
+    }
+    .arrow-pulled { transform: translateY(22px) scaleY(0.95); }
+    .arrow-shot { transform: translateY(-165px) scale(0.9) !important; }
+
+    /* Rose Petals Plucking */
+    .pluck-petal {
+      transition: all 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .pluck-petal.plucked {
+      transform: translateY(90px) rotate(45deg) scale(0.2) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    /* Heartbeat ECG */
+    .ecg-svg path {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: ecgPulse 2.2s linear infinite;
+    }
+    @keyframes ecgPulse {
+      0% { stroke-dashoffset: 400; }
+      50% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -400; }
+    }
+
+    /* Swinging Polaroids */
+    @keyframes gentleSwing {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .swing-polaroid {
+      transform-origin: top center;
+      animation: gentleSwing 3.5s infinite ease-in-out;
+    }
+
+    /* Kiss Stamp */
+    @keyframes kissPop {
+      0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+      40% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg) translateY(-40px); opacity: 0; }
+    }
+    .kiss-mark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      font-size: 2.6rem;
+      animation: kissPop 1.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between">
+
+  <!-- Romantic Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Ambient Pink Glows & Falling Rose Petals -->
+  <div class="pink-aura top-0 left-1/2 -translate-x-1/2"></div>
+  <div class="pink-aura bottom-10 right-0"></div>
+  <div id="petalsContainer"></div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="w-full max-w-md px-4 pt-3 pb-1 z-30 flex items-center justify-between">
+    <a href="../../index.html" class="font-ui text-xs text-pink-200 hover:text-white flex items-center gap-1.5 bg-pink-950/60 px-3 py-1.5 rounded-full border border-pink-400/40">
+      <i class="fa-solid fa-arrow-left"></i> Hub
+    </a>
+
+    <!-- Language Toggle for Customization Guide (EN / தமிழ்) -->
+    <button onclick="toggleGuideLang()" class="font-ui text-[11px] bg-amber-400/20 border border-amber-300/50 text-amber-200 px-3 py-1 rounded-full flex items-center gap-1.5 shadow">
+      <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+      <span id="guideLangBtnTxt">Guide: EN / தமிழ்</span>
+    </button>
+
+    <button onclick="toggleMusic()" class="font-ui text-xs text-pink-200 bg-pink-500/20 border border-pink-400/40 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+      <i id="musicIcon" class="fa-solid fa-volume-xmark"></i>
+      <span id="musicLabel">Music</span>
+    </button>
+  </header>
+
+  <!-- Heart Progress Bar -->
+  <div class="flex items-center gap-2 text-xs my-1 z-30" id="heartSteps">
+    <i class="fa-solid fa-heart text-pink-400 scale-125 transition-all"></i>
+    <i class="fa-regular fa-heart text-pink-300/50 transition-all"></i>
+    <i class="fa-regular fa-heart text-pink-300/50 transition-all"></i>
+    <i class="fa-regular fa-heart text-pink-300/50 transition-all"></i>
+    <i class="fa-regular fa-heart text-pink-300/50 transition-all"></i>
+  </div>
+
+  <!-- MAIN STORYBOOK STAGE -->
+  <main class="w-full max-w-md px-4 pt-1 pb-28 z-20 flex-1 flex items-center justify-center">
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 1: CUPID'S BOW & ARROW (SHOOT THE HEART)      -->
+    <!-- ===================================================== -->
+    <section id="chapter-1" class="love-chapter active pink-velvet-card w-full rounded-[2rem] p-5 flex-col items-center text-center relative overflow-hidden">
+      
+      <!-- CUSTOMER CUSTOMIZATION GUIDE BANNER (BILINGUAL) -->
+      <div class="custom-hint-box w-full rounded-xl p-2.5 mb-3 text-left flex items-start gap-2.5">
+        <i class="fa-solid fa-pen-to-square text-amber-300 text-sm mt-0.5"></i>
+        <div class="text-[11px] leading-snug text-pink-100">
+          <p class="lang-en"><strong>What you can change here:</strong> Partner's Name, Welcome Title & Background Song!</p>
+          <p class="lang-ta text-amber-200 mt-0.5"><strong>இங்கே மாற்றக்கூடியவை:</strong> உங்கள் துணைவர் பெயர், தலைப்பு மற்றும் பின்னணி பாடல்!</p>
+        </div>
+      </div>
+
+      <span class="font-poetic text-sm tracking-widest text-pink-300 bg-pink-500/20 border border-pink-400/30 px-4 py-0.5 rounded-full mb-1">
+        Chapter I • Cupid's Strike
+      </span>
+
+      <h1 class="font-royal-script text-4xl sm:text-5xl text-pink-100 drop-shadow-[0_2px_10px_rgba(255,42,117,0.8)] mb-1">
+        Aim For My Heart
+      </h1>
+      <p class="font-diary text-xl text-pink-200/90 mb-3">
+        Tap the golden bow below to shoot Cupid's arrow straight into my heart! 💘
+      </p>
+
+      <!-- CUPID ARCHERY ARENA -->
+      <div class="relative w-full h-60 rounded-3xl bg-gradient-to-b from-[#3b041c]/90 to-[#1f020e]/90 border border-pink-400/40 flex flex-col items-center justify-between py-4 overflow-hidden mb-3 shadow-inner">
+        
+        <div id="targetHeartWrap" class="cupid-target-heart relative z-10 flex items-center justify-center mt-1">
+          <span class="text-2xl -mr-2 opacity-80">🪽</span>
+          <div id="targetHeartCore" class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 via-rose-500 to-pink-700 border-2 border-pink-200 shadow-[0_0_25px_#ff2a75] flex items-center justify-center text-3xl">
+            💖
+          </div>
+          <span class="text-2xl -ml-2 opacity-80 scale-x-[-1]">🪽</span>
+        </div>
+
+        <p id="archeryStatus" class="font-diary text-lg text-pink-200 z-10">
+          Tap the Bow to Pull & Shoot! 👇
+        </p>
+
+        <!-- CUPID'S GOLDEN BOW & ARROW -->
+        <div onclick="shootCupidArrow()" id="bowTrigger" class="cursor-pointer relative flex flex-col items-center justify-center group">
+          <div id="cupidArrow" class="z-20 flex flex-col items-center -mb-6">
+            <div class="text-pink-400 text-xl leading-none drop-shadow-[0_0_8px_#ff2a75]">▲</div>
+            <div class="w-1 h-14 bg-gradient-to-b from-amber-300 via-yellow-400 to-pink-400 rounded-full shadow-[0_0_10px_#fbbf24]"></div>
+            <div class="text-pink-300 text-xs -mt-2">🪶</div>
+          </div>
+
+          <svg width="140" height="50" viewBox="0 0 150 55" class="drop-shadow-[0_0_12px_rgba(251,191,36,0.6)] group-hover:scale-105 transition-transform">
+            <line x1="10" y1="45" x2="75" y2="45" stroke="#ffd1dc" stroke-width="2" />
+            <line x1="140" y1="45" x2="75" y2="45" stroke="#ffd1dc" stroke-width="2" />
+            <path d="M 10 45 Q 75 -20 140 45" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="50%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#fde68a" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Next Chapter Button -->
+      <button id="chap1NextBtn" onclick="goToChapter(2)" class="hidden w-full py-3 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border border-pink-200/50 text-white font-diary text-2xl font-bold shadow-[0_0_25px_#ff2a75] hover:scale-[1.02] transition-all">
+        Enter Our Love Garden 🌹 <i class="fa-solid fa-arrow-right text-base ml-1"></i>
+      </button>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 2: PLUCK THE ROSE PETALS ("LOVES ME...")      -->
+    <!-- ===================================================== -->
+    <section id="chapter-2" class="love-chapter pink-velvet-card w-full rounded-[2rem] p-5 flex-col items-center text-center">
+      
+      <!-- CUSTOMER CUSTOMIZATION GUIDE BANNER -->
+      <div class="custom-hint-box w-full rounded-xl p-2.5 mb-3 text-left flex items-start gap-2.5">
+        <i class="fa-solid fa-pen-to-square text-amber-300 text-sm mt-0.5"></i>
+        <div class="text-[11px] leading-snug text-pink-100">
+          <p class="lang-en"><strong>What you can change here:</strong> All 4 secret love messages when each petal is plucked!</p>
+          <p class="lang-ta text-amber-200 mt-0.5"><strong>இங்கே மாற்றக்கூடியவை:</strong> 4 ரோஜா இதழ்களை பறிக்கும்போது வரும் 4 காதல் வரிகள்!</p>
+        </div>
+      </div>
+
+      <span class="font-poetic text-sm tracking-widest text-pink-300 bg-pink-500/20 border border-pink-400/30 px-4 py-0.5 rounded-full mb-1">
+        Chapter II • The Enchanted Rose
+      </span>
+
+      <h2 class="font-royal-script text-4xl text-pink-100 mb-1">
+        He Loves Me, Loves Me More...
+      </h2>
+      <p class="font-diary text-lg text-pink-200/90 mb-2">
+        Pluck all 4 glowing rose petals one by one to reveal why I adore you 🌹
+      </p>
+
+      <!-- Spoken Petal Truth Box -->
+      <div class="w-full py-2 px-3 rounded-2xl bg-pink-950/70 border border-pink-300/30 mb-3 min-h-[48px] flex items-center justify-center">
+        <p id="petalWhisper" class="font-diary text-xl text-pink-200">
+          ✨ Tap any glowing pink petal on the rose below...
+        </p>
+      </div>
+
+      <!-- INTERACTIVE BLOOMING ROSE -->
+      <div class="relative w-48 h-48 flex items-center justify-center my-1">
+        <div class="absolute bottom-0 w-2 h-24 bg-gradient-to-b from-emerald-500 to-emerald-800 rounded-full"></div>
+        <div class="absolute bottom-6 left-14 w-8 h-4 bg-emerald-500 rounded-full -rotate-45"></div>
+        <div class="absolute bottom-8 right-14 w-8 h-4 bg-emerald-500 rounded-full rotate-45"></div>
+
+        <div onclick="pluckPetal(this, 1)" class="pluck-petal absolute top-3 left-6 w-20 h-22 rounded-tl-[100%] rounded-br-[100%] bg-gradient-to-br from-pink-300 via-pink-500 to-rose-700 border border-pink-200/60 shadow-[0_0_20px_#ff2a75] -rotate-12 flex items-center justify-center py-6">
+          <span class="font-diary text-sm text-white">Petal 1</span>
+        </div>
+
+        <div onclick="pluckPetal(this, 2)" class="pluck-petal absolute top-3 right-6 w-20 h-22 rounded-tr-[100%] rounded-bl-[100%] bg-gradient-to-bl from-pink-300 via-pink-500 to-rose-700 border border-pink-200/60 shadow-[0_0_20px_#ff2a75] rotate-12 flex items-center justify-center py-6">
+          <span class="font-diary text-sm text-white">Petal 2</span>
+        </div>
+
+        <div onclick="pluckPetal(this, 3)" class="pluck-petal absolute bottom-12 left-5 w-20 h-20 rounded-tl-[100%] rounded-br-[100%] bg-gradient-to-tr from-rose-600 via-pink-500 to-pink-300 border border-pink-200/60 shadow-[0_0_20px_#ff2a75] -rotate-45 flex items-center justify-center">
+          <span class="font-diary text-sm text-white">Petal 3</span>
+        </div>
+
+        <div onclick="pluckPetal(this, 4)" class="pluck-petal absolute bottom-12 right-5 w-20 h-20 rounded-tr-[100%] rounded-bl-[100%] bg-gradient-to-tl from-rose-600 via-pink-500 to-pink-300 border border-pink-200/60 shadow-[0_0_20px_#ff2a75] rotate-45 flex items-center justify-center">
+          <span class="font-diary text-sm text-white">Petal 4</span>
+        </div>
+
+        <div class="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-amber-200 via-pink-400 to-rose-600 border-2 border-white shadow-[0_0_30px_#fbbf24] flex items-center justify-center text-2xl">
+          💝
+        </div>
+      </div>
+
+      <button onclick="goToChapter(3)" class="mt-2 w-full py-3 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border border-pink-200/50 text-white font-diary text-2xl font-bold shadow-[0_0_25px_#ff2a75] hover:scale-[1.02] transition-all">
+        Lock Our Hearts Together 🔐 <i class="fa-solid fa-arrow-right text-base ml-1"></i>
+      </button>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 3: PARIS LOVE LOCK & HEARTBEAT ECG            -->
+    <!-- ===================================================== -->
+    <section id="chapter-3" class="love-chapter pink-velvet-card w-full rounded-[2rem] p-5 flex-col items-center text-center">
+      
+      <!-- CUSTOMER CUSTOMIZATION GUIDE BANNER -->
+      <div class="custom-hint-box w-full rounded-xl p-2.5 mb-3 text-left flex items-start gap-2.5">
+        <i class="fa-solid fa-pen-to-square text-amber-300 text-sm mt-0.5"></i>
+        <div class="text-[11px] leading-snug text-pink-100">
+          <p class="lang-en"><strong>What you can change here:</strong> Your Couple Initials on the Lock (e.g. A ♥ S) & Total Days/Months in love!</p>
+          <p class="lang-ta text-amber-200 mt-0.5"><strong>இங்கே மாற்றக்கூடியவை:</strong> பூட்டின் மேல் உங்கள் இருவரின் பெயர் மற்றும் காதலித்த நாட்கள்!</p>
+        </div>
+      </div>
+
+      <span class="font-poetic text-sm tracking-widest text-pink-300 bg-pink-500/20 border border-pink-400/30 px-4 py-0.5 rounded-full mb-1">
+        Chapter III • The Bridge of Promise
+      </span>
+
+      <h2 class="font-royal-script text-4xl text-pink-100 mb-1">
+        Two Souls, One Rhythm
+      </h2>
+      <p id="lockInstruction" class="font-diary text-lg text-pink-200/90 mb-3">
+        Tap the Golden Heart Key to lock our initials forever! 🗝️
+      </p>
+
+      <!-- INTERACTIVE LOVE PADLOCK & KEY -->
+      <div class="relative w-full py-4 px-4 rounded-3xl bg-pink-950/60 border border-pink-400/30 flex items-center justify-center gap-6 mb-3">
+        <div id="heartPadlock" class="flex flex-col items-center transition-transform duration-500">
+          <div id="lockShackle" class="w-12 h-9 border-4 border-amber-300 rounded-t-full -mb-2 transition-all duration-500 -translate-y-2 rotate-12"></div>
+          <div class="w-24 h-18 py-2 rounded-2xl bg-gradient-to-br from-pink-400 via-rose-500 to-pink-700 border-2 border-amber-200 shadow-[0_0_25px_#ff2a75] flex flex-col items-center justify-center">
+            <span class="font-royal-script text-2xl text-white">You ♥ Me</span>
+            <i id="lockKeyhole" class="fa-solid fa-key text-xs text-amber-200 mt-0.5"></i>
+          </div>
+        </div>
+
+        <button id="goldenKeyBtn" onclick="lockOurLove()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-500 text-pink-950 font-diary text-xl font-bold shadow-[0_0_20px_#fbbf24] hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-key"></i> Turn Key
+        </button>
+      </div>
+
+      <!-- LIVE ECG HEARTBEAT WAVE & LOVE TIMER -->
+      <div class="w-full rounded-2xl bg-[#1f0310]/80 border border-pink-400/30 p-3 mb-3">
+        <svg viewBox="0 0 300 50" class="w-full h-10 ecg-svg">
+          <path d="M 0 25 L 60 25 L 75 10 L 90 42 L 110 4 L 125 45 L 140 20 L 155 25 L 210 25 L 225 12 L 240 40 L 260 6 L 275 42 L 290 25 L 300 25" fill="none" stroke="#ff4d94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div class="grid grid-cols-4 gap-2 pt-2 border-t border-pink-500/20 font-diary">
+          <div>
+            <span class="text-xl text-pink-200 font-bold block">365+</span>
+            <span class="text-xs text-pink-400">Days</span>
+          </div>
+          <div>
+            <span class="text-xl text-pink-200 font-bold block">8,760</span>
+            <span class="text-xs text-pink-400">Hours</span>
+          </div>
+          <div>
+            <span class="text-xl text-pink-200 font-bold block">Million</span>
+            <span class="text-xs text-pink-400">Smiles</span>
+          </div>
+          <div>
+            <span class="text-xl text-amber-300 font-bold block">100%</span>
+            <span class="text-xs text-pink-400">Yours</span>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goToChapter(4)" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border border-pink-200/50 text-white font-diary text-2xl font-bold shadow-[0_0_25px_#ff2a75] hover:scale-[1.02] transition-all">
+        See Our Fairy-Light Memories ✨ <i class="fa-solid fa-arrow-right text-base ml-1"></i>
+      </button>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 4: FAIRY-LIGHT HANGING POLAROIDS              -->
+    <!-- ===================================================== -->
+    <section id="chapter-4" class="love-chapter pink-velvet-card w-full rounded-[2rem] p-5 flex-col items-center text-center">
+      
+      <!-- CUSTOMER CUSTOMIZATION GUIDE BANNER -->
+      <div class="custom-hint-box w-full rounded-xl p-2.5 mb-3 text-left flex items-start gap-2.5">
+        <i class="fa-solid fa-camera-retro text-amber-300 text-sm mt-0.5"></i>
+        <div class="text-[11px] leading-snug text-pink-100">
+          <p class="lang-en"><strong>What you can change here:</strong> Send us your 3 to 5 favorite photos & custom quotes under each photo!</p>
+          <p class="lang-ta text-amber-200 mt-0.5"><strong>இங்கே மாற்றக்கூடியவை:</strong> உங்கள் 3 முதல் 5 புகைப்படங்கள் மற்றும் அதன் கீழ் வரும் வரிகள்!</p>
+        </div>
+      </div>
+
+      <span class="font-poetic text-sm tracking-widest text-pink-300 bg-pink-500/20 border border-pink-400/30 px-4 py-0.5 rounded-full mb-1">
+        Chapter IV • Hanging On Every Moment
+      </span>
+
+      <h2 class="font-royal-script text-4xl text-pink-100 mb-2">
+        Snapshots of Our Love
+      </h2>
+
+      <!-- FAIRY LIGHT CLOTHESLINE WITH 3 MINI HANGING POLAROIDS -->
+      <div class="relative w-full pt-3 pb-1 mb-2">
+        <div class="absolute top-2 left-2 right-2 h-0.5 bg-amber-200/60 shadow-[0_0_10px_#fde68a]"></div>
+        <div class="grid grid-cols-3 gap-2.5 relative z-10">
+          <div onclick="selectMemory(0)" class="swing-polaroid cursor-pointer bg-pink-50 p-1.5 pb-2 rounded-lg shadow-xl border-2 border-pink-300">
+            <div class="w-2 h-3 bg-amber-400 mx-auto -mt-3 mb-1 rounded-sm"></div>
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" class="w-full h-14 object-cover rounded" />
+            <p class="font-diary text-xs text-pink-900 font-bold mt-1">Photo #1</p>
+          </div>
+
+          <div onclick="selectMemory(1)" class="swing-polaroid cursor-pointer bg-pink-50 p-1.5 pb-2 rounded-lg shadow-xl border-2 border-pink-300">
+            <div class="w-2 h-3 bg-amber-400 mx-auto -mt-3 mb-1 rounded-sm"></div>
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=80" class="w-full h-14 object-cover rounded" />
+            <p class="font-diary text-xs text-pink-900 font-bold mt-1">Photo #2</p>
+          </div>
+
+          <div onclick="selectMemory(2)" class="swing-polaroid cursor-pointer bg-pink-50 p-1.5 pb-2 rounded-lg shadow-xl border-2 border-pink-300">
+            <div class="w-2 h-3 bg-amber-400 mx-auto -mt-3 mb-1 rounded-sm"></div>
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80" class="w-full h-14 object-cover rounded" />
+            <p class="font-diary text-xs text-pink-900 font-bold mt-1">Photo #3</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Zoomed Polaroid Frame -->
+      <div class="w-60 bg-gradient-to-b from-white to-pink-50 p-2.5 pb-3 rounded-2xl shadow-2xl border-2 border-pink-300 mb-3 transform -rotate-1">
+        <img id="featuredPhoto" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" class="w-full h-36 object-cover rounded-xl mb-1.5" />
+        <p id="featuredNote" class="font-royal-script text-2xl text-pink-900">
+          "In your eyes, I found my favorite galaxy."
+        </p>
+      </div>
+
+      <button onclick="goToChapter(5)" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 border border-pink-200/50 text-white font-diary text-2xl font-bold shadow-[0_0_25px_#ff2a75] hover:scale-[1.02] transition-all">
+        Unroll My Handwritten Scroll 📜 <i class="fa-solid fa-heart text-base ml-1"></i>
+      </button>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CHAPTER 5: PINK SILK SCROLL & VIRTUAL KISS STAMP 💋   -->
+    <!-- ===================================================== -->
+    <section id="chapter-5" class="love-chapter pink-velvet-card w-full rounded-[2rem] p-5 flex-col items-center text-center">
+      
+      <!-- CUSTOMER CUSTOMIZATION GUIDE BANNER -->
+      <div class="custom-hint-box w-full rounded-xl p-2.5 mb-3 text-left flex items-start gap-2.5">
+        <i class="fa-solid fa-envelope-open-text text-amber-300 text-sm mt-0.5"></i>
+        <div class="text-[11px] leading-snug text-pink-100">
+          <p class="lang-en"><strong>What you can change here:</strong> Write your own full Love Letter (in English, Tanglish, or Tamil) + Your Signature!</p>
+          <p class="lang-ta text-amber-200 mt-0.5"><strong>இங்கே மாற்றக்கூடியவை:</strong> உங்கள் மனதிற்கு பிடித்த முழு காதல் கடிதத்தை நீங்கள் எழுதித் தரலாம்!</p>
+        </div>
+      </div>
+
+      <h2 class="font-royal-script text-4xl text-pink-100 mb-2">
+        My Handwritten Confession
+      </h2>
+
+      <!-- VINTAGE BLUSH PINK PARCHMENT SCROLL -->
+      <div class="w-full rounded-3xl bg-gradient-to-b from-[#fff0f5] via-[#ffe4ee] to-[#ffd1e1] text-[#4a0722] p-4 border-4 border-double border-pink-400 shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-left mb-3 relative">
+        <div class="text-center -mt-7 mb-1 text-2xl">🎀</div>
+
+        <p class="font-royal-script text-3xl text-pink-800 mb-1">
+          My Sweetest Heartbeat,
+        </p>
+
+        <p class="font-diary text-lg leading-relaxed text-[#5c092a] mb-2">
+          From the very first day you smiled at me, Cupid's arrow never left my heart. You turned my ordinary days into a fairytale painted in shades of blush and gold.
+        </p>
+
+        <p class="font-diary text-lg leading-relaxed text-[#5c092a] mb-2">
+          I love your silly laughs, your warm hugs, and the gentle way you care for me. No matter where life takes us, my hand will always hold yours tightly.
+        </p>
+
+        <div class="flex justify-between items-end pt-2 border-t border-pink-300">
+          <span class="font-poetic text-sm text-pink-700">Sealed with kisses 💋</span>
+          <span class="font-signature text-2xl text-rose-700 font-bold">Yours Forever ♥</span>
+        </div>
+      </div>
+
+      <button onclick="sendKissStorm(event)" class="w-full py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white font-diary text-2xl font-bold shadow-[0_0_30px_#ff2a75] hover:scale-105 active:scale-95 transition-all mb-2">
+        Tap to Shower Virtual Kisses! 💋💖
+      </button>
+
+      <!-- Direct Trigger to Open Customer Customization Form -->
+      <button onclick="openCustomizeModal()" class="font-ui w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-pink-950 font-bold text-xs uppercase tracking-wider shadow-lg transition-all">
+        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Customize This Site With Your Details (₹499)
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- CUSTOMER CUSTOMIZATION & ADMIN ORDER MODAL (EN/தமிழ்) -->
+  <!-- ===================================================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 font-ui">
+    <div class="w-full max-w-md bg-[#240513] border-2 border-pink-400/50 rounded-3xl p-5 text-white shadow-2xl max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center border-b border-pink-500/30 pb-3 mb-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold block">Love Demo 2 • ₹499 Plan</span>
+          <h3 class="text-lg font-bold text-white">Customize Your Website ✨</h3>
+        </div>
+        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Bilingual Explanation Box -->
+      <div class="bg-pink-950/80 border border-amber-400/40 rounded-2xl p-3 mb-4 text-xs leading-relaxed">
+        <p class="text-white font-medium mb-1">
+          🇬🇧 <strong>How it works:</strong> Fill in what you want to change in each step below. When you click Send, all details go directly to our Admin on WhatsApp! (You can send your photos & song on WhatsApp chat).
+        </p>
+        <p class="text-amber-200">
+          🇮🇳 <strong>எப்படி ஆர்டர் செய்வது:</strong> ஒவ்வொரு ஸ்டெப்பிலும் உங்களுக்கு என்ன வர வேண்டுமோ அதை கீழே நிரப்புங்கள். 'Send to Admin' அழுத்தியதும் நேரடியாக எங்கள் WhatsApp-க்கு சென்றுவிடும்! (போட்டோஸ் மற்றும் பாடலை WhatsApp-ல் அனுப்பலாம்).
+        </p>
+      </div>
+
+      <!-- Step-by-Step Customer Input Form -->
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            1. Your Name & Partner's Name (உங்கள் & துணைவர் பெயர்) *
+          </label>
+          <input id="custNames" type="text" placeholder="Ex: Ranjith ♥ aiza" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            2. Step 2: 4 Rose Petal Messages (4 ரோஜா இதழ் வரிகள்)
+          </label>
+          <input id="custPetals" type="text" placeholder="Ex: Your smile, Your anger, Late night talks, Forever us" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            3. Step 3: Love Lock Initials & Days Count (பூட்டு எழுத்து & நாட்கள்)
+          </label>
+          <input id="custLock" type="text" placeholder="Ex: K ♥ P | 500 Days Together" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            4. Step 4: Quotes under 3 Photos (போட்டோ கீழ் வரும் வரிகள்)
+          </label>
+          <input id="custPhotoQuotes" type="text" placeholder="Ex: First Date, Best Hug, My Forever (Send photos in WhatsApp)" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            5. Step 5: Your Custom Love Letter (உங்கள் காதல் கடிதம்)
+          </label>
+          <textarea id="custLetter" rows="3" placeholder="Type the love letter you want in Step 5 (English, Tanglish or Tamil)..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-pink-200 font-semibold mb-1">
+            6. Favorite Background Song Name (பின்னணி பாடல் பெயர்)
+          </label>
+          <input id="custSong" type="text" placeholder="Ex: Munbe Vaa / Perfect - Ed Sheeran" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-pink-400/40 text-white focus:outline-none focus:border-amber-300" />
+        </div>
+      </div>
+
+      <!-- Submit to Admin WhatsApp Button -->
+      <button onclick="sendCustomizationToAdmin()" class="mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 hover:brightness-110">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Send My Changes to Admin (₹499)
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY CONVERSION BAR FOR CUSTOMERS -->
+  <footer class="fixed bottom-0 left-0 w-full z-40 p-3 bg-gradient-to-t from-[#1a020c] via-[#1a020c]/95 to-transparent flex justify-center font-ui">
+    <div class="w-full max-w-md flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-pink-950/90 backdrop-blur-xl border border-pink-400/40 shadow-2xl">
+      <div>
+        <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold block">100% Customizable • தமிழ் & EN</span>
+        <p class="text-xs text-white">Change Photos, Names, Song & Letter (<span class="text-amber-300 font-bold">₹499</span>)</p>
+      </div>
+      <button onclick="openCustomizeModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-pink-950 text-xs font-extrabold shadow-lg flex items-center gap-1.5 whitespace-nowrap hover:scale-105 transition-transform">
+        <i class="fa-solid fa-pen-to-square"></i> Customize & Order
+      </button>
+    </div>
+  </footer>
+
+  <!-- COMPLETE JAVASCRIPT ENGINE -->
+  <script>
+    // 1. Falling Pink Rose Petals
+    const petalsContainer = document.getElementById('petalsContainer');
+    for (let i = 0; i < 16; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'rose-petal';
+      const size = Math.random() * 10 + 10;
+      petal.style.width = size + 'px';
+      petal.style.height = (size * 1.2) + 'px';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      petalsContainer.appendChild(petal);
+    }
+
+    // 2. Toggle Customization Guide Visibility
+    let hintsVisible = true;
+    function toggleGuideLang() {
+      hintsVisible = !hintsVisible;
+      document.querySelectorAll('.custom-hint-box').forEach(box => {
+        box.style.display = hintsVisible ? 'flex' : 'none';
+      });
+      document.getElementById('guideLangBtnTxt').textContent = hintsVisible ? 'Guide: ON (EN/தமிழ்)' : 'Guide: OFF';
+    }
+
+    // 3. Music Toggle
+    const bgMusic = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.className = 'fa-solid fa-volume-xmark';
+        musicLabel.textContent = 'Music';
+      } else {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicIcon.className = 'fa-solid fa-volume-high animate-pulse';
+          musicLabel.textContent = 'Playing';
+        }).catch(() => {});
+      }
+    }
+
+    // 4. Chapter Navigation
+    function goToChapter(num) {
+      document.querySelectorAll('.love-chapter').forEach(ch => ch.classList.remove('active'));
+      document.getElementById('chapter-' + num).classList.add('active');
+
+      const hearts = document.querySelectorAll('#heartSteps i');
+      hearts.forEach((h, idx) => {
+        if (idx + 1 <= num) {
+          h.className = 'fa-solid fa-heart text-pink-400 scale-125 transition-all';
+        } else {
+          h.className = 'fa-regular fa-heart text-pink-300/50 transition-all';
+        }
+      });
+    }
+
+    // 5. Chapter 1: Cupid Bow & Arrow
+    let arrowShotDone = false;
+    function shootCupidArrow() {
+      if (!isPlaying) toggleMusic();
+      if (arrowShotDone) return;
+      arrowShotDone = true;
+
+      const arrow = document.getElementById('cupidArrow');
+      const targetWrap = document.getElementById('targetHeartWrap');
+      const targetCore = document.getElementById('targetHeartCore');
+      const status = document.getElementById('archeryStatus');
+      const nextBtn = document.getElementById('chap1NextBtn');
+
+      arrow.classList.add('arrow-pulled');
+      status.textContent = 'Aiming at your heart... 🎯';
+
+      setTimeout(() => {
+        arrow.classList.remove('arrow-pulled');
+        arrow.classList.add('arrow-shot');
+      }, 280);
+
+      setTimeout(() => {
+        targetWrap.classList.add('hit');
+        targetCore.innerHTML = '💘';
+        status.innerHTML = 'Bullseye! Cupid struck our hearts forever! 💘✨';
+        nextBtn.classList.remove('hidden');
+
+        try {
+          confetti({
+            particleCount: 80,
+            spread: 75,
+            origin: { y: 0.45 },
+            colors: ['#ff2a75', '#ff85b3', '#fde68a']
+          });
+        } catch (e) {}
+      }, 620);
+    }
+
+    // 6. Chapter 2: Pluck Rose Petals
+    const petalMessages = {
+      1: "🌸 Petal 1: You love my crazy laughs & silly talks!",
+      2: "🌸 Petal 2: You love holding my hand through everything!",
+      3: "🌸 Petal 3: You love me even when I get cute & angry!",
+      4: "💖 Final Petal: We are meant to love each other FOREVER!"
+    };
+    let pluckedTotal = 0;
+
+    function pluckPetal(petalEl, num) {
+      petalEl.classList.add('plucked');
+      pluckedTotal++;
+      document.getElementById('petalWhisper').textContent = petalMessages[num];
+
+      if (pluckedTotal === 4) {
+        try {
+          confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+        } catch (e) {}
+      }
+    }
+
+    // 7. Chapter 3: Paris Love Lock
+    function lockOurLove() {
+      const shackle = document.getElementById('lockShackle');
+      const keyBtn = document.getElementById('goldenKeyBtn');
+      const instruction = document.getElementById('lockInstruction');
+      const keyhole = document.getElementById('lockKeyhole');
+
+      shackle.classList.remove('-translate-y-2', 'rotate-12');
+      shackle.classList.add('translate-y-0', 'rotate-0');
+      keyhole.className = 'fa-solid fa-heart text-xs text-amber-200 mt-0.5 animate-ping';
+
+      keyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Locked Forever!';
+      keyBtn.classList.replace('from-amber-300', 'from-emerald-300');
+      instruction.textContent = 'Our hearts are now officially locked for eternity! 🔐💖';
+
+      try {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.5 } });
+      } catch (e) {}
+    }
+
+    // 8. Chapter 4: Hanging Polaroids
+    const memories = [
+      { img: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80', note: '"In your eyes, I found my favorite galaxy."' },
+      { img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80', note: '"Every hug from you feels like coming home."' },
+      { img: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80', note: '"Walking beside you is my favorite journey."' }
+    ];
+
+    function selectMemory(idx) {
+      document.getElementById('featuredPhoto').src = memories[idx].img;
+      document.getElementById('featuredNote').textContent = memories[idx].note;
+    }
+
+    // 9. Chapter 5: Virtual Kiss Stamp
+    function sendKissStorm() {
+      for (let i = 0; i < 6; i++) {
+        const kiss = document.createElement('div');
+        kiss.className = 'kiss-mark';
+        kiss.innerHTML = i % 2 === 0 ? '💋' : '💖';
+        kiss.style.left = (Math.random() * 80 + 10) + 'vw';
+        kiss.style.top = (Math.random() * 60 + 20) + 'vh';
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 1400);
+      }
+      try {
+        confetti({ particleCount: 40, spread: 70, origin: { y: 0.7 } });
+      } catch (err) {}
+    }
+
+    // 10. Customization Modal & Send to Admin WhatsApp
+    function openCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function sendCustomizationToAdmin() {
+      const names = document.getElementById('custNames').value.trim() || 'Not filled yet';
+      const petals = document.getElementById('custPetals').value.trim() || 'Default / Will tell in chat';
+      const lock = document.getElementById('custLock').value.trim() || 'Default / Will tell in chat';
+      const quotes = document.getElementById('custPhotoQuotes').value.trim() || 'Will send photos & quotes in chat';
+      const letter = document.getElementById('custLetter').value.trim() || 'Will send letter in chat';
+      const song = document.getElementById('custSong').value.trim() || 'Default romantic music';
+
+      const msg = 
+        `Hi *Gift A Web* Admin! 👋\n` +
+        `I want to order *Cupid's Pink Lovebook (Demo 2 - ₹499)*.\n\n` +
+        `✨ *MY CUSTOMIZATION DETAILS:*\n` +
+        `• *Couple Names:* ${names}\n` +
+        `• *Step 2 (4 Petal Lines):* ${petals}\n` +
+        `• *Step 3 (Lock Initials & Days):* ${lock}\n` +
+        `• *Step 4 (Photo Quotes):* ${quotes}\n` +
+        `• *Step 5 (Love Letter):* ${letter}\n` +
+        `• *Background Song:* ${song}\n\n` +
+        `📸 I will send my photos right now!`;
+
+      const waUrl = `https://wa.me/917402425900?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+  </script>
+</body>
+</html>

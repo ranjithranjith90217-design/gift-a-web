@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya's VIP Birthday Vault ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top, #2e1065 0%, #0f172a 50%, #090a0f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .handwriting { font-family: 'Caveat', cursive; }
+
+        /* Luxury Glass Card */
+        .lux-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(236, 72, 153, 0.15);
+        }
+
+        /* Screen Control */
+        .step-screen {
+            display: none !important;
+        }
+        .step-screen.active {
+            display: flex !important;
+            animation: popIn 0.4s ease-out forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Keypad Button Pure CSS */
+        .num-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 0;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+        .num-btn:hover {
+            background: rgba(236, 72, 153, 0.5);
+            transform: translateY(-2px);
+        }
+        .num-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Floating Balloons */
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .balloon {
+            animation: floatBalloon 2.5s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Spinning Wheel */
+        #wheel {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            background: conic-gradient(
+                #ec4899 0deg 60deg,
+                #8b5cf6 60deg 120deg,
+                #f43f5e 120deg 180deg,
+                #f59e0b 180deg 240deg,
+                #ec4899 240deg 300deg,
+                #8b5cf6 300deg 360deg
+            );
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Photo Stack */
+        .memory-card {
+            position: absolute;
+            width: 240px;
+            background: #fff;
+            color: #222;
+            padding: 10px 10px 26px 10px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: transform 0.5s ease, opacity 0.4s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .memory-card.swiped {
+            transform: translate(-180px, -50px) rotate(-25deg) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between relative pb-12">
+
+    <!-- 🎵 BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 📊 TOP BAR: STORY PROGRESS -->
+    <header class="w-full max-w-lg mx-auto pt-3 px-4 z-40">
+        <div class="grid grid-cols-5 gap-1.5 mb-2">
+            <div class="h-1.5 rounded-full bg-pink-500 transition-all duration-500" id="bar-1"></div>
+            <div class="h-1.5 rounded-full bg-white/20 transition-all duration-500" id="bar-2"></div>
+            <div class="h-1.5 rounded-full bg-white/20 transition-all duration-500" id="bar-3"></div>
+            <div class="h-1.5 rounded-full bg-white/20 transition-all duration-500" id="bar-4"></div>
+            <div class="h-1.5 rounded-full bg-white/20 transition-all duration-500" id="bar-5"></div>
+        </div>
+        <div class="flex justify-between items-center text-xs">
+            <span id="stepIndicator" class="font-semibold text-pink-400 uppercase tracking-wider">Surprise 1 of 5</span>
+            <button type="button" onclick="toggleMusic()" class="bg-white/10 backdrop-blur px-3 py-1 rounded-full border border-white/15 flex items-center gap-2 text-white cursor-pointer">
+                <i class="fa-solid fa-music text-pink-400"></i>
+                <span id="musicText" class="text-[11px]">Play Music</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 🎮 MAIN INTERACTIVE STAGE -->
+    <main class="flex-1 flex items-center justify-center px-4 w-full max-w-lg mx-auto -mt-2 z-20">
+
+        <!-- ================= STAGE 1: DIGITAL PIN LOCK (1234) ================= -->
+        <div id="step-1" class="step-screen active flex-col items-center text-center w-full lux-card p-6 rounded-3xl">
+            <h1 class="serif text-2xl font-bold mb-1">Ananya's Secret Vault 🔐</h1>
+            <p id="pinStatus" class="text-xs text-gray-300 mb-3">Type <b class="text-pink-400">1 2 3 4</b> to Unlock Your Surprise!</p>
+
+            <!-- VISIBLE DIGITAL DISPLAY SCREEN -->
+            <div id="pinScreen" class="w-56 bg-black/50 border-2 border-pink-500/50 rounded-xl py-2.5 mb-4 text-2xl font-mono font-bold tracking-[0.5em] text-pink-400 shadow-inner">
+                _ _ _ _
+            </div>
+
+            <!-- Number Pad -->
+            <div class="grid grid-cols-3 gap-2.5 w-60 mb-3">
+                <button type="button" class="num-btn" onclick="typeNum('1')">1</button>
+                <button type="button" class="num-btn" onclick="typeNum('2')">2</button>
+                <button type="button" class="num-btn" onclick="typeNum('3')">3</button>
+                <button type="button" class="num-btn" onclick="typeNum('4')">4</button>
+                <button type="button" class="num-btn" onclick="typeNum('5')">5</button>
+                <button type="button" class="num-btn" onclick="typeNum('6')">6</button>
+                <button type="button" class="num-btn" onclick="typeNum('7')">7</button>
+                <button type="button" class="num-btn" onclick="typeNum('8')">8</button>
+                <button type="button" class="num-btn" onclick="typeNum('9')">9</button>
+                <button type="button" class="num-btn text-xs text-red-300" onclick="resetPin()">CLR</button>
+                <button type="button" class="num-btn" onclick="typeNum('0')">0</button>
+                <button type="button" class="num-btn text-xs bg-pink-600/40" onclick="unlockNow()">OK ➔</button>
+            </div>
+
+            <!-- Instant Unlock Button (Fail-safe) -->
+            <button type="button" onclick="unlockNow()" class="text-xs text-pink-300 underline hover:text-white cursor-pointer mt-1">
+                Or Tap Here to Unlock Directly 🔓
+            </button>
+        </div>
+
+        <!-- ================= STAGE 2: POP THE 4 BALLOONS GAME ================= -->
+        <div id="step-2" class="step-screen flex-col items-center text-center w-full lux-card p-6 rounded-3xl">
+            <span class="text-xs uppercase tracking-widest text-pink-400 font-bold">🎈 Mini-Game #1</span>
+            <h2 class="serif text-2xl font-bold mt-1">Pop All 4 Birthday Balloons!</h2>
+            <p id="balloonStatus" class="text-xs text-gray-300 mb-4">(Tap each balloon to reveal a hidden word ✨)</p>
+
+            <!-- 4 Balloons Grid -->
+            <div class="grid grid-cols-2 gap-3.5 w-full my-1">
+                <div onclick="popBalloon(this, '✨ YOU ARE')" class="balloon bg-gradient-to-br from-pink-500 to-rose-600 h-24 rounded-2xl flex flex-col items-center justify-center shadow-lg border border-white/20">
+                    <span class="text-3xl">🎈</span>
+                    <span class="text-xs font-bold mt-1">Tap to Pop!</span>
+                </div>
+                <div onclick="popBalloon(this, '👑 THE MAIN')" class="balloon bg-gradient-to-br from-purple-500 to-indigo-600 h-24 rounded-2xl flex flex-col items-center justify-center shadow-lg border border-white/20">
+                    <span class="text-3xl">🎈</span>
+                    <span class="text-xs font-bold mt-1">Tap to Pop!</span>
+                </div>
+                <div onclick="popBalloon(this, '💖 CHARACTER')" class="balloon bg-gradient-to-br from-amber-500 to-orange-600 h-24 rounded-2xl flex flex-col items-center justify-center shadow-lg border border-white/20">
+                    <span class="text-3xl">🎈</span>
+                    <span class="text-xs font-bold mt-1">Tap to Pop!</span>
+                </div>
+                <div onclick="popBalloon(this, '🥂 ALWAYS!')" class="balloon bg-gradient-to-br from-fuchsia-500 to-pink-600 h-24 rounded-2xl flex flex-col items-center justify-center shadow-lg border border-white/20">
+                    <span class="text-3xl">🎈</span>
+                    <span class="text-xs font-bold mt-1">Tap to Pop!</span>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <button id="step2NextBtn" type="button" onclick="goToStep(3)" style="display: none;" class="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-3.5 rounded-full font-bold text-sm shadow-xl animate-bounce cursor-pointer">
+                Next Surprise: 6 Memory Deck 📸 ➔
+            </button>
+        </div>
+
+        <!-- ================= STAGE 3: 6-PHOTO STACK + SPOTIFY BAR ================= -->
+        <div id="step-3" class="step-screen flex-col items-center text-center w-full lux-card p-6 rounded-3xl">
+            <div class="w-full bg-black/40 border border-white/10 rounded-full px-4 py-1.5 flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                    <i class="fa-brands fa-spotify text-green-400"></i>
+                    <span class="text-xs text-gray-200">Song: <b>Birthday Vibes 🎶</b></span>
+                </div>
+                <span class="text-[10px] text-pink-400 font-bold uppercase">VIP</span>
+            </div>
+
+            <h2 class="serif text-2xl font-bold">Swipe Your Memory Lane</h2>
+            <p id="deckCounter" class="text-xs text-pink-400 font-medium mb-1">(Tap the top photo • 6 left ✨)</p>
+
+            <!-- 6 Stacked Polaroid Cards -->
+            <div class="relative w-full h-60 flex flex-col items-center justify-center my-1">
+                
+                <!-- Center Next Button (Revealed after 6 photos) -->
+                <div id="step3NextBox" style="display: none;" class="flex-col items-center justify-center p-4 animate-bounce">
+                    <p class="handwriting text-3xl text-pink-400 mb-3">Every memory with you is gold! ✨</p>
+                    <button type="button" onclick="goToStep(4)" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-xl cursor-pointer">
+                        Next: Spin The Gift Wheel 🎡 ➔
+                    </button>
+                </div>
+
+                <!-- 6 Photos -->
+                <div class="memory-card rotate-3" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">6. Bestie Forever 🥂</p>
+                </div>
+                <div class="memory-card -rotate-2" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">5. Late Night Talks 🌙</p>
+                </div>
+                <div class="memory-card rotate-2" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">4. Unstoppable Laughs 🤪</p>
+                </div>
+                <div class="memory-card -rotate-3" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">3. Coffee Dates ☕</p>
+                </div>
+                <div class="memory-card rotate-1" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">2. Pure Sunshine 🌸</p>
+                </div>
+                <div class="memory-card -rotate-2" onclick="swipeMemory(this)">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60" class="w-full h-40 object-cover rounded mb-2">
+                    <p class="handwriting text-xl">1. Where It Started ✨</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= STAGE 4: SPIN THE BIRTHDAY GIFT WHEEL ================= -->
+        <div id="step-4" class="step-screen flex-col items-center text-center w-full lux-card p-6 rounded-3xl">
+            <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">🎡 Mini-Game #2</span>
+            <h2 class="serif text-2xl font-bold mt-0.5 mb-1">Spin to Win Your Birthday Treat!</h2>
+            <p id="wheelResult" class="text-xs text-gray-300 mb-3">(Guaranteed real-life treat from me 😉)</p>
+
+            <!-- Wheel Container -->
+            <div class="relative flex items-center justify-center my-2">
+                <div class="absolute -top-3 z-20 text-2xl">🔻</div>
+                <div id="wheel" class="flex items-center justify-center relative">
+                    <div class="w-12 h-12 rounded-full bg-gray-900 border-2 border-white flex items-center justify-center text-lg shadow-lg">
+                        🎁
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spin Button / Next Button -->
+            <button id="spinBtn" type="button" onclick="spinWheel()" class="w-full mt-4 bg-gradient-to-r from-amber-500 to-pink-500 text-white py-3.5 rounded-full font-bold text-sm shadow-xl cursor-pointer">
+                🎡 TAP TO SPIN THE WHEEL!
+            </button>
+            <button id="step4NextBtn" type="button" onclick="goToStep(5)" style="display: none;" class="w-full mt-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white py-3.5 rounded-full font-bold text-sm shadow-xl animate-bounce cursor-pointer">
+                Claim Prize & Open Final Letter 💌 ➔
+            </button>
+        </div>
+
+        <!-- ================= STAGE 5: WAX-SEALED ROYAL ENVELOPE ================= -->
+        <div id="step-5" class="step-screen flex-col items-center text-center w-full lux-card p-6 rounded-3xl">
+            <span class="text-xs uppercase tracking-widest text-pink-400 font-bold">💌 The Grand Finale</span>
+            <h2 class="serif text-2xl font-bold mt-1 mb-3">A Royal Note For You</h2>
+
+            <!-- Sealed Envelope View -->
+            <div id="sealedEnvelope" onclick="openEnvelope()" class="w-full h-48 bg-gradient-to-br from-rose-900/60 to-purple-900/60 border-2 border-pink-400/40 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:scale-[1.02] transition shadow-inner">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-400 border-2 border-yellow-200 shadow-xl flex items-center justify-center mb-2 animate-pulse">
+                    <i class="fa-solid fa-crown text-2xl text-red-900"></i>
+                </div>
+                <p class="text-sm font-bold text-amber-300">Tap Gold Wax Seal to Open 👑</p>
+                <p class="text-[11px] text-gray-300 mt-1">Sealed exclusively for Ananya</p>
+            </div>
+
+            <!-- Unfolded Letter View -->
+            <div id="unfoldedLetter" style="display: none;" class="w-full bg-white text-gray-800 p-5 rounded-2xl shadow-2xl text-left">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2 mb-3">
+                    <span class="text-xs font-bold text-pink-600 uppercase">👑 Birthday Queen</span>
+                    <span class="text-[11px] text-gray-500 font-semibold">Prize: Free Treat 🍕</span>
+                </div>
+                <p class="text-xs md:text-sm text-gray-600 leading-relaxed mb-3">
+                    Happy Birthday, Ananya! 🎉 Out of billions of people in this world, I'm so grateful our paths crossed. Thank you for being my safe space, my partner-in-crime, and the brightest light in my life.
+                </p>
+                <p class="handwriting text-2xl text-pink-600 text-right">— Forever yours, ranjith ❤️</p>
+            </div>
+
+            <button type="button" onclick="location.reload()" class="mt-4 bg-white/10 hover:bg-white/20 text-white px-5 py-2 rounded-full text-xs font-bold cursor-pointer">
+                ↻ Replay VIP Experience
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 🏷️ GIFT A WEB PROMO BANNER -->
+    <footer class="fixed bottom-0 w-full bg-black/90 backdrop-blur-md text-white py-2 px-4 text-center text-xs flex justify-center items-center gap-3 z-40 border-t border-white/10">
+        <span>🔥 Bestseller Demo by <b>Gift A Web</b> (₹499 Plan)</span>
+        <a href="../../index.html" class="bg-gradient-to-r from-pink-500 to-purple-500 px-3 py-1 rounded-full font-bold">Order Yours</a>
+    </footer>
+
+    <script>
+        let pinCode = "";
+
+        // Safe Confetti Helper (Never crashes if offline)
+        function safeConfetti() {
+            try {
+                if (typeof confetti === "function") {
+                    confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+                }
+            } catch (e) {}
+        }
+
+        // Safe Audio Helper
+        function startAudio() {
+            try {
+                const bgMusic = document.getElementById('bgMusic');
+                bgMusic.play().then(() => {
+                    document.getElementById('musicText').innerText = "Playing 🎶";
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        // 1. PIN PAD LOGIC (Mouse + Keyboard Support)
+        function typeNum(digit) {
+            if (pinCode.length < 4) {
+                pinCode += digit;
+                updatePinScreen();
+
+                if (pinCode.length === 4) {
+                    if (pinCode === "1234") {
+                        unlockNow();
+                    } else {
+                        document.getElementById('pinStatus').innerHTML = "<span style='color:#f87171; font-weight:bold;'>❌ Wrong PIN! Type 1 2 3 4</span>";
+                        setTimeout(resetPin, 700);
+                    }
+                }
+            }
+        }
+
+        function updatePinScreen() {
+            let display = "";
+            for (let i = 0; i < 4; i++) {
+                display += (pinCode[i] ? pinCode[i] : "_") + " ";
+            }
+            document.getElementById('pinScreen').innerText = display.trim();
+        }
+
+        function resetPin() {
+            pinCode = "";
+            updatePinScreen();
+        }
+
+        function unlockNow() {
+            document.getElementById('pinScreen').innerText = "🔓 O P E N";
+            startAudio();
+            safeConfetti();
+            goToStep(2);
+        }
+
+        // Allow Laptop Keyboard typing too!
+        window.addEventListener('keydown', function(e) {
+            const step1Active = document.getElementById('step-1').classList.contains('active');
+            if (!step1Active) return;
+            if (e.key >= '0' && e.key <= '9') {
+                typeNum(e.key);
+            } else if (e.key === 'Backspace') {
+                resetPin();
+            } else if (e.key === 'Enter') {
+                unlockNow();
+            }
+        });
+
+        // NAVIGATION BETWEEN STEPS
+        function goToStep(stepNum) {
+            document.querySelectorAll('.step-screen').forEach(el => el.classList.remove('active'));
+            document.getElementById('step-' + stepNum).classList.add('active');
+            document.getElementById('stepIndicator').innerText = "Surprise " + stepNum + " of 5";
+
+            for (let i = 1; i <= 5; i++) {
+                const bar = document.getElementById('bar-' + i);
+                if (bar) {
+                    bar.style.backgroundColor = (i <= stepNum) ? "#ec4899" : "rgba(255,255,255,0.2)";
+                }
+            }
+        }
+
+        // 2. BALLOON POP GAME
+        let poppedCount = 0;
+        function popBalloon(el, word) {
+            if (el.dataset.popped === "true") return;
+            el.dataset.popped = "true";
+            poppedCount++;
+
+            el.style.background = "rgba(255,255,255,0.12)";
+            el.style.border = "2px solid #ec4899";
+            el.innerHTML = "<span style='font-weight:800; color:#f9a8d4; font-size:15px;'>" + word + "</span>";
+            safeConfetti();
+
+            if (poppedCount >= 4) {
+                document.getElementById('balloonStatus').innerHTML = "<b style='color:#4ade80;'>🎉 All Balloons Popped!</b>";
+                document.getElementById('step2NextBtn').style.display = "block";
+            }
+        }
+
+        // 3. 6-PHOTO DECK SWIPE
+        let swipedPhotos = 0;
+        function swipeMemory(card) {
+            card.classList.add('swiped');
+            swipedPhotos++;
+            const left = 6 - swipedPhotos;
+            if (left > 0) {
+                document.getElementById('deckCounter').innerText = "(Keep tapping • " + left + " Photos left ✨)";
+            } else {
+                document.getElementById('deckCounter').innerText = "All 6 Memories Unlocked! 💖";
+                const box = document.getElementById('step3NextBox');
+                box.style.display = "flex";
+            }
+        }
+
+        // 4. SPIN THE WHEEL GAME
+        let wheelSpun = false;
+        function spinWheel() {
+            if (wheelSpun) return;
+            wheelSpun = true;
+            const wheel = document.getElementById('wheel');
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.innerText = "Spinning... 🌀";
+
+            wheel.style.transform = "rotate(1860deg)";
+
+            setTimeout(() => {
+                safeConfetti();
+                document.getElementById('wheelResult').innerHTML = "<b style='color:#fcd34d;'>🎉 JACKPOT: 1x Free Pizza Date + Mystery Gift!</b>";
+                spinBtn.style.display = "none";
+                document.getElementById('step4NextBtn').style.display = "block";
+            }, 3000);
+        }
+
+        // 5. OPEN WAX SEAL ENVELOPE
+        function openEnvelope() {
+            document.getElementById('sealedEnvelope').style.display = "none";
+            document.getElementById('unfoldedLetter').style.display = "block";
+            safeConfetti();
+        }
+
+        // MUSIC BUTTON
+        function toggleMusic() {
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic.paused) {
+                bgMusic.play();
+                document.getElementById('musicText').innerText = "Playing 🎶";
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicText').innerText = "Paused 🔇";
+            }
+        }
+    </script>
+</body>
+</html>

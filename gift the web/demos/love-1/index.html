@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Love Story & Proposal 💖 | Gift A Web</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --rose-bg: #140409;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--rose-bg);
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(244, 63, 94, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 15% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(244, 63, 94, 0.16) 0%, transparent 45%);
+            color: #ffe4e6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-script { font-family: 'Dancing Script', cursive; }
+        .font-paris { font-family: 'Parisienne', cursive; }
+
+        /* Floating Hearts */
+        #heart-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -30px;
+            animation: floatUp linear forwards;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-108vh) scale(1.2) rotate(45deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(244, 63, 94, 0.15);
+            border-radius: 28px;
+        }
+
+        /* Step Screen Transitions */
+        .step-screen {
+            display: none;
+            animation: fadeInScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .step-screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Heart Scanner Pulse */
+        .scanner-ring {
+            animation: ringPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        /* Button Glow */
+        .btn-rose {
+            background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+            box-shadow: 0 8px 24px rgba(244, 63, 94, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn-rose:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(244, 63, 94, 0.55);
+        }
+        .btn-rose:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* Love Meter Slider Track */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background: #f43f5e;
+            cursor: pointer;
+            box-shadow: 0 0 15px #f43f5e, 0 0 25px rgba(255, 255, 255, 0.8);
+            margin-top: -10px;
+            border: 2px solid #ffffff;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        /* Bilingual Guide Banner */
+        .guide-ribbon {
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.18), rgba(168, 85, 247, 0.18));
+            border: 1px dashed rgba(244, 63, 94, 0.45);
+        }
+
+        /* Ultra-Luxury Bespoke Studio Modal */
+        .luxury-modal-backdrop {
+            background: radial-gradient(circle at top, rgba(35, 6, 17, 0.90) 0%, rgba(9, 2, 5, 0.97) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .luxury-modal-box {
+            background: linear-gradient(165deg, #220813 0%, #120309 55%, #1a0610 100%);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            box-shadow: 
+                0 30px 90px rgba(0, 0, 0, 0.85),
+                0 0 50px rgba(244, 63, 94, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        .luxury-step-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(244, 63, 94, 0.2);
+            transition: all 0.3s ease;
+        }
+        .luxury-step-card:focus-within {
+            border-color: rgba(244, 63, 94, 0.65);
+            box-shadow: 0 8px 30px rgba(244, 63, 94, 0.15);
+            background: linear-gradient(145deg, rgba(244, 63, 94, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+        }
+        .luxury-input {
+            background: rgba(10, 2, 5, 0.75);
+            border: 1px solid rgba(244, 63, 94, 0.22);
+            color: #fff1f2;
+            transition: all 0.25s ease;
+        }
+        .luxury-input:focus {
+            outline: none;
+            border-color: #f43f5e;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+            background: rgba(18, 4, 10, 0.95);
+        }
+        .lang-pill-active {
+            background: linear-gradient(135deg, #f43f5e, #be123c);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+        }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(244, 63, 94, 0.45); border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen pb-24">
+
+    <!-- Floating Background Particles -->
+    <div id="heart-particles"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="relative z-30 w-full max-w-md mx-auto px-4 pt-3 flex items-center justify-between">
+        <a href="../../index.html" class="bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full text-xs text-pink-200 transition flex items-center gap-1.5 font-medium border border-white/10">
+            <i class="fa-solid fa-arrow-left"></i> Hub
+        </a>
+
+        <!-- Step Indicator Dots -->
+        <div class="flex items-center gap-1.5 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-rose-500 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+            <span class="step-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <!-- Edit Info Guide Button -->
+            <button onclick="toggleAllGuides()" id="guide-toggle-btn" class="bg-pink-500/20 hover:bg-pink-500/30 px-2.5 py-1.5 rounded-full text-[11px] font-bold text-pink-300 border border-pink-500/40 transition flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Edit Info</span>
+            </button>
+            <!-- Audio Toggle Button -->
+            <button id="music-btn" onclick="toggleMusic()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-pink-300 text-xs border border-white/10 transition">
+                <i id="music-icon" class="fa-solid fa-volume-xmark"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN STAGE CONTAINER ================= -->
+    <main class="relative z-20 flex-1 flex items-center justify-center px-4 py-2">
+        <div class="w-full max-w-md">
+
+            <!-- ==========================================
+                 STEP 1: HEARTBEAT SYNC HOLD SCANNER
+                 ========================================== -->
+            <section id="step-1" class="step-screen active glass-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Customization Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left">
+                    <div class="flex items-center justify-between mb-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
+                            <i class="fa-solid fa-pen-nib"></i> Step 1 Editable (இங்கே மாற்றலாம்)
+                        </span>
+                        <span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full font-bold">₹299 Lite</span>
+                    </div>
+                    <p class="text-[11px] text-pink-200/80 leading-snug">
+                        <strong>EN:</strong> Partner's Name, Subtitle & Heartbeat Sync instructions.<br>
+                        <strong>தமிழ்:</strong> உங்கள் துணையின் பெயர் மற்றும் தொடக்க வரிகளை மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase text-rose-300/80 bg-rose-500/10 px-3 py-1 rounded-full mb-1">
+                    ✨ A Magical Surprise For You
+                </span>
+                
+                <h1 class="font-script text-4xl text-white mt-1">
+                    Hey <span id="p-name" class="text-rose-400">Sweetheart</span> 💖
+                </h1>
+                
+                <p id="p-sub" class="text-xs text-pink-200/70 mt-1 mb-4 max-w-xs">
+                    Before we begin, place and hold your finger below to sync our heartbeats...
+                </p>
+
+                <!-- Heart Scanner Touchpad -->
+                <div class="relative my-3 flex items-center justify-center">
+                    <div class="scanner-ring absolute w-36 h-36 rounded-full border-2 border-rose-500/30 pointer-events-none"></div>
+                    <div class="scanner-ring absolute w-44 h-44 rounded-full border border-purple-500/20 pointer-events-none" style="animation-delay: 0.6s;"></div>
+                    
+                    <button id="scanner-btn" 
+                            onmousedown="startScanning()" onmouseup="stopScanning()" onmouseleave="stopScanning()"
+                            ontouchstart="startScanning(event)" ontouchend="stopScanning(event)"
+                            class="relative w-28 h-28 rounded-full bg-gradient-to-tr from-rose-900/60 to-rose-600/40 border-2 border-rose-400/50 flex flex-col items-center justify-center shadow-lg shadow-rose-900/50 transition-transform active:scale-95 group">
+                        <i id="scan-icon" class="fa-solid fa-fingerprint text-4xl text-rose-300 group-hover:text-white transition"></i>
+                        <span id="scan-text" class="text-[10px] font-semibold text-pink-200/90 mt-1 uppercase tracking-wider">Hold Finger</span>
+                    </button>
+                </div>
+
+                <!-- Live Sync Progress -->
+                <div class="w-full max-w-xs bg-black/40 rounded-full h-3.5 p-0.5 mb-2 border border-white/10 overflow-hidden">
+                    <div id="sync-bar" class="h-full bg-gradient-to-r from-rose-500 to-purple-500 rounded-full transition-all duration-100" style="width: 0%"></div>
+                </div>
+                <p id="sync-label" class="text-xs font-semibold text-rose-300 mb-4">
+                    Heartbeat Sync: <span id="sync-val">0%</span>
+                </p>
+
+                <!-- Next Button -->
+                <button id="btn-step-1" onclick="goToStep(2)" disabled class="btn-rose w-full py-3.5 rounded-2xl font-bold text-sm opacity-40 cursor-not-allowed mb-4 flex items-center justify-center gap-2">
+                    <span>Sync Heartbeat to Continue 💓</span>
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 2: 4 REASONS WHY I LOVE YOU
+                 ========================================== -->
+            <section id="step-2" class="step-screen glass-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Customization Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 2 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-pink-200/80 leading-snug">
+                        <strong>EN:</strong> Customize all 4 "Why I Love You" secret reason cards.<br>
+                        <strong>தமிழ்:</strong> காதலுக்கான 4 காரண அட்டைகளை உங்கள் விருப்பப்படி மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase text-rose-300/80 bg-rose-500/10 px-3 py-1 rounded-full mb-1">
+                    💌 Pure Affection
+                </span>
+                <h2 class="font-script text-3xl text-white">Why You Are My Favorite</h2>
+                <p class="text-xs text-pink-200/70 mt-0.5 mb-3">Tap all 4 cards to reveal what makes you so special ✨</p>
+
+                <!-- 4 Interactive Reason Cards -->
+                <div class="grid grid-cols-2 gap-2.5 w-full mb-4">
+                    <div onclick="revealReason(0, this)" class="reason-card bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[92px] cursor-pointer hover:border-rose-400/50 transition">
+                        <span class="text-2xl mb-1">🌸</span>
+                        <span class="card-status text-xs font-semibold text-rose-300">Tap to Reveal</span>
+                        <p id="r-text-1" class="hidden text-[11px] text-pink-100 font-medium leading-tight">Your smile lights up my darkest days.</p>
+                    </div>
+
+                    <div onclick="revealReason(1, this)" class="reason-card bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[92px] cursor-pointer hover:border-rose-400/50 transition">
+                        <span class="text-2xl mb-1">🫂</span>
+                        <span class="card-status text-xs font-semibold text-rose-300">Tap to Reveal</span>
+                        <p id="r-text-2" class="hidden text-[11px] text-pink-100 font-medium leading-tight">Your hugs feel like the safest home.</p>
+                    </div>
+
+                    <div onclick="revealReason(2, this)" class="reason-card bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[92px] cursor-pointer hover:border-rose-400/50 transition">
+                        <span class="text-2xl mb-1">✨</span>
+                        <span class="card-status text-xs font-semibold text-rose-300">Tap to Reveal</span>
+                        <p id="r-text-3" class="hidden text-[11px] text-pink-100 font-medium leading-tight">You understand me without words.</p>
+                    </div>
+
+                    <div onclick="revealReason(3, this)" class="reason-card bg-white/5 border border-white/10 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[92px] cursor-pointer hover:border-rose-400/50 transition">
+                        <span class="text-2xl mb-1">💖</span>
+                        <span class="card-status text-xs font-semibold text-rose-300">Tap to Reveal</span>
+                        <p id="r-text-4" class="hidden text-[11px] text-pink-100 font-medium leading-tight">You make me a happier human.</p>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <button id="btn-step-2" onclick="goToStep(3)" disabled class="btn-rose w-full py-3.5 rounded-2xl font-bold text-sm opacity-40 cursor-not-allowed mb-4 flex items-center justify-center gap-2">
+                    <span>Reveal All 4 Reasons First 💌</span>
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 3: POLAROID MEMORIES & LOVE METER SLIDER
+                 ========================================== -->
+            <section id="step-3" class="step-screen glass-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Customization Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 3 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-pink-200/80 leading-snug">
+                        <strong>EN:</strong> 3 Couple Photos, Memory Captions & Love Meter texts.<br>
+                        <strong>தமிழ்:</strong> 3 அழகான ஜோடி போட்டோக்கள் & நினைவுக் குறிப்புகளை மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase text-rose-300/80 bg-rose-500/10 px-3 py-1 rounded-full mb-1">
+                    📸 Timeless Moments
+                </span>
+                <h2 class="font-script text-3xl text-white mb-2">Our Beautiful Memories</h2>
+
+                <!-- Polaroid Frame -->
+                <div class="bg-white p-2.5 pb-4 rounded-2xl shadow-xl transform -rotate-1 max-w-[210px] mb-3">
+                    <div class="w-full h-40 rounded-xl overflow-hidden bg-rose-100">
+                        <img id="polaroid-img" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Couple Memory" class="w-full h-full object-cover">
+                    </div>
+                    <p id="polaroid-caption" class="font-script text-lg text-slate-800 mt-2 font-bold leading-tight">
+                        Every moment with you is magic ✨
+                    </p>
+                </div>
+
+                <!-- Photo Thumbnails -->
+                <div class="flex items-center gap-2 mb-3">
+                    <button onclick="switchPhoto(0)" class="w-8 h-8 rounded-lg overflow-hidden border-2 border-rose-500 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </button>
+                    <button onclick="switchPhoto(1)" class="w-8 h-8 rounded-lg overflow-hidden border border-white/20 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </button>
+                    <button onclick="switchPhoto(2)" class="w-8 h-8 rounded-lg overflow-hidden border border-white/20 focus:outline-none">
+                        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                    </button>
+                </div>
+
+                <!-- Love Meter Slider Mini-game -->
+                <div class="w-full bg-black/30 rounded-2xl p-3 border border-white/10 mb-3">
+                    <div class="flex justify-between text-xs font-semibold text-pink-200 mb-1">
+                        <span>How much do I love you?</span>
+                        <span id="love-val" class="text-rose-400 font-bold">50%</span>
+                    </div>
+                    <input id="love-slider" type="range" min="0" max="100" value="50" oninput="updateLoveMeter(this.value)">
+                    <p id="love-status" class="text-[11px] text-pink-300/80 mt-1">Slide to 100% (Infinity) to unlock next step! 🚀</p>
+                </div>
+
+                <!-- Next Button -->
+                <button id="btn-step-3" onclick="goToStep(4)" disabled class="btn-rose w-full py-3.5 rounded-2xl font-bold text-sm opacity-40 cursor-not-allowed mb-4 flex items-center justify-center gap-2">
+                    <span>Slide to 100% to Unlock 🚀</span>
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STEP 4: HEARTFELT LOVE LETTER
+                 ========================================== -->
+            <section id="step-4" class="step-screen glass-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Customization Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 4 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-pink-200/80 leading-snug">
+                        <strong>EN:</strong> Custom Romantic Letter & Sender signature.<br>
+                        <strong>தமிழ்:</strong> உங்கள் பிரத்யேக காதல் கடிதம் மற்றும் உங்கள் பெயரை மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase text-rose-300/80 bg-rose-500/10 px-3 py-1 rounded-full mb-1">
+                    💌 From The Bottom of My Heart
+                </span>
+                <h2 class="font-script text-3xl text-white mb-2">A Secret Note For You</h2>
+
+                <div class="bg-gradient-to-b from-rose-950/40 to-black/50 border border-rose-500/30 rounded-2xl p-4 text-left mb-4 shadow-inner">
+                    <p id="letter-body" class="text-xs sm:text-sm text-pink-100/90 leading-relaxed font-light">
+                        Every day with you feels like a page from my favorite fairytale. You've taught me what real comfort, laughter, and unconditional care feel like. No matter what comes tomorrow, I choose you today, tomorrow, and forever.
+                    </p>
+                    <p id="letter-sender" class="font-paris text-2xl text-right text-rose-300 mt-2">
+                        — Forever Yours ❤️
+                    </p>
+                </div>
+
+                <!-- Next Button -->
+                <button onclick="goToStep(5)" class="btn-rose w-full py-3.5 rounded-2xl font-bold text-sm mb-4 flex items-center justify-center gap-2 shadow-lg">
+                    <span>One Final Question... 💍</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- =================================================================
+                 STEP 5: THE VIRAL RUNAWAY "NO" BUTTON PROPOSAL (100% TOUCH-FIXED)
+                 ================================================================= -->
+            <section id="step-5" class="step-screen glass-card p-5 flex-col items-center text-center relative overflow-hidden">
+                
+                <!-- Bilingual Customization Ribbon -->
+                <div class="custom-guide-banner guide-ribbon w-full rounded-2xl p-2.5 mb-3 text-left">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1 mb-0.5">
+                        <i class="fa-solid fa-pen-nib"></i> Step 5 Editable (இங்கே மாற்றலாம்)
+                    </span>
+                    <p class="text-[11px] text-pink-200/80 leading-snug">
+                        <strong>EN:</strong> Final Proposal Question & Celebration message.<br>
+                        <strong>தமிழ்:</strong> ப்ரொபோசல் கேள்வி மற்றும் கொண்டாட்ட வாசகங்களை மாற்றலாம்.
+                    </p>
+                </div>
+
+                <span class="text-xs font-semibold tracking-wider uppercase text-rose-300/80 bg-rose-500/10 px-3 py-1 rounded-full mb-1">
+                    💍 The Big Question
+                </span>
+
+                <h2 id="proposal-q" class="font-script text-3xl sm:text-4xl text-white mt-1 mb-2">
+                    Will You Walk With Me Forever? 💖
+                </h2>
+
+                <p id="proposal-sub" class="text-xs text-pink-200/80 mb-4">
+                    There's only one right answer in the universe...
+                </p>
+
+                <!-- INTERACTIVE PROPOSAL ARENA -->
+                <div id="proposal-arena" class="w-full relative min-h-[140px] flex items-center justify-center mb-4 overflow-visible">
+                    
+                    <!-- YES Button (Grows Bigger!) -->
+                    <button id="yes-btn" onclick="acceptProposal()" class="btn-rose px-7 py-3.5 rounded-2xl font-bold text-base text-white shadow-xl transition-all duration-300 z-20">
+                        YES, Forever! 💍💖
+                    </button>
+
+                    <!-- Runaway NO Button (Dodges on Touch / Hover / Click!) -->
+                    <button id="no-btn" 
+                            class="absolute bg-white/10 text-pink-300 border border-white/20 px-4 py-3 rounded-2xl font-semibold text-xs transition-all duration-150 z-10"
+                            style="right: 15px;">
+                        No 🙈
+                    </button>
+                </div>
+
+                <!-- Celebration Banner (Shown after YES!) -->
+                <div id="celebration-box" class="hidden w-full bg-gradient-to-r from-rose-600/30 to-purple-600/30 border border-rose-400/40 rounded-2xl p-4 mb-4 animate-bounce">
+                    <div class="text-3xl mb-1">💍✨🎉</div>
+                    <h3 class="font-script text-3xl text-white">She Said YES!</h3>
+                    <p class="text-xs text-pink-200 mt-1">Our forever begins right now. Take a screenshot & send it to me! 📸💖</p>
+                </div>
+
+                <!-- Order CTA inside Final Step -->
+                <button onclick="openCustomModal()" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-pink-200 font-semibold text-xs tracking-wide shadow-md transition flex items-center justify-center gap-2 mb-4 border border-white/15">
+                    <i class="fa-solid fa-wand-magic-sparkles text-rose-400"></i>
+                    <span>Customize this Surprise for Your Love (₹299)</span>
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= STICKY BOTTOM ADMIN BAR ================= -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-black/85 backdrop-blur-md border-t border-white/10 px-4 py-2.5 shadow-[0_-8px_25px_rgba(0,0,0,0.6)]">
+        <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+            <div class="flex flex-col">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Demo Preview
+                </span>
+                <span class="text-xs font-bold text-white">
+                    Love Lite Tier • <span class="text-rose-400 text-sm font-extrabold">₹299</span> <span class="line-through text-gray-500 text-[10px]">₹499</span>
+                </span>
+            </div>
+
+            <button onclick="openCustomModal()" class="btn-rose px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 shadow-md shrink-0">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Customize (மாற்றங்கள்)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         ULTRA-LUXURY BESPOKE STUDIO MODAL (BILINGUAL: ENGLISH + தமிழ்)
+         ================================================================= -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden luxury-modal-backdrop flex items-center justify-center p-3 sm:p-4">
+        <div class="luxury-modal-box w-full max-w-lg rounded-3xl overflow-hidden flex flex-col max-h-[92vh] text-white">
+            
+            <!-- Modal Header -->
+            <div class="p-4 sm:p-5 border-b border-rose-500/20 flex items-center justify-between bg-gradient-to-r from-[#240813] to-[#120309]">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-r from-rose-500 to-pink-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            ✨ ₹299 Love Lite
+                        </span>
+                        <span class="text-[11px] text-rose-300/80">30-Min Fast Delivery</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mt-1">
+                        Bespoke Studio <span class="text-pink-300 font-normal text-sm">| உங்கள் வடிவமைப்பு</span>
+                    </h3>
+                </div>
+                <button onclick="closeCustomModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-pink-200 transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- 3-Way Language Switcher -->
+            <div class="px-4 py-2.5 bg-[#0e0207] border-b border-rose-500/15 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-pink-200/80 flex items-center gap-1">
+                    <i class="fa-solid fa-language text-rose-400"></i> Guide Language:
+                </span>
+                <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-rose-500/20">
+                    <button type="button" onclick="setModalLang('both')" id="lang-both" class="lang-pill-active text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        ✨ EN + தமிழ்
+                    </button>
+                    <button type="button" onclick="setModalLang('ta')" id="lang-ta" class="text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        🇮🇳 தமிழ் மட்டும்
+                    </button>
+                    <button type="button" onclick="setModalLang('en')" id="lang-en" class="text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition">
+                        🇬🇧 English
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Form Body -->
+            <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4 flex-1">
+
+                <!-- STEP 01 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-300">
+                            💓 Step 01 • Heartbeat Scanner Screen
+                        </span>
+                        <span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Required</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-pink-100 mb-1">
+                            <span class="m-en">Partner's Cute Name / Nickname</span>
+                            <span class="m-ta block text-[11px] text-pink-300/90">உங்கள் காதலி/காதலனின் பெயர் (எ.கா: Sweetheart, Papa, aizaa)</span>
+                        </label>
+                        <input id="in-name" type="text" placeholder="e.g., Sweetheart / My Love" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                    </div>
+                </div>
+
+                <!-- STEP 02 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-300">
+                            💌 Step 02 • 4 Reasons Why I Love You
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">Optional</span>
+                    </div>
+                    <p class="m-ta text-[11px] text-pink-300/90 mb-2">காதலுக்கான 4 காரணங்கள் (காலியாக விட்டால் டெமோவில் உள்ள வரிகள் வரும்):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="in-r1" type="text" placeholder="Reason 1: Your smile..." class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-r2" type="text" placeholder="Reason 2: Your hugs..." class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-r3" type="text" placeholder="Reason 3: You understand me..." class="luxury-input rounded-xl px-3 py-2 text-xs">
+                        <input id="in-r4" type="text" placeholder="Reason 4: You make me happy..." class="luxury-input rounded-xl px-3 py-2 text-xs">
+                    </div>
+                </div>
+
+                <!-- STEP 03 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-300">
+                            📸 Step 03 • Polaroid Photos & Captions
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">3 Photos</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-pink-100 mb-1">
+                            <span class="m-en">Polaroid Caption (Send 3 photos on WhatsApp after ordering)</span>
+                            <span class="m-ta block text-[11px] text-pink-300/90">போட்டோவிற்கு கீழே வரும் வரி (3 போட்டோக்களை வாட்ஸ்அப்பில் அனுப்பலாம்)</span>
+                        </label>
+                        <input id="in-photocap" type="text" placeholder="e.g., Every moment with you is magic ✨" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                    </div>
+                </div>
+
+                <!-- STEP 04 & 05 CARD -->
+                <div class="luxury-step-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-300">
+                            💌 Step 04 & 05 • Love Letter & Proposal Question
+                        </span>
+                        <span class="text-[10px] text-pink-300/70">Final Step</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label class="block text-xs text-pink-100 mb-1">
+                                <span class="m-en">Love Letter / Romantic Message</span>
+                                <span class="m-ta block text-[11px] text-pink-300/90">உங்கள் காதல் கடிதம் / வாழ்த்து வரி</span>
+                            </label>
+                            <textarea id="in-letter" rows="3" placeholder="Write your heartfelt message here..." class="luxury-input w-full rounded-xl px-3 py-2 text-xs"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs text-pink-100 mb-1">
+                                    <span class="m-en">Your Signature (Sender Name)</span>
+                                    <span class="m-ta block text-[11px] text-pink-300/90">உங்கள் பெயர்</span>
+                                </label>
+                                <input id="in-sender" type="text" placeholder="e.g., Yours Forever, Ranjith ❤️" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-pink-100 mb-1">
+                                    <span class="m-en">Background Song Choice</span>
+                                    <span class="m-ta block text-[11px] text-pink-300/90">பின்னணி பாடல் (Song Name)</span>
+                                </label>
+                                <input id="in-song" type="text" placeholder="e.g., Perfect - Ed Sheeran / Default" class="luxury-input w-full rounded-xl px-3 py-2 text-xs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Sticky Footer -->
+            <div class="p-4 bg-[#0e0207] border-t border-rose-500/25 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <button type="button" onclick="applyLivePreview()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-pink-200 text-xs font-semibold transition flex items-center justify-center gap-1.5 border border-rose-400/25">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Test Live Preview</span>
+                </button>
+
+                <button type="button" onclick="sendLoveOrderWhatsApp()" class="w-full sm:flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-bold text-xs sm:text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send Details & Order on WhatsApp (₹299)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        const ADMIN_WA = "917402425900";
+
+        /* Floating Background Particles */
+        function initParticles() {
+            const container = document.getElementById('heart-particles');
+            const hearts = ['💖', '🌸', '✨', '💕', '💗', '🌹'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                el.style.left = Math.random() * 95 + 'vw';
+                el.style.fontSize = (12 + Math.random() * 16) + 'px';
+                el.style.animationDuration = (5 + Math.random() * 5) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 10000);
+            }, 800);
+        }
+        initParticles();
+
+        /* Audio Toggle */
+        let musicPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+
+        function toggleMusic() {
+            if (!musicPlaying) {
+                bgMusic.play().catch(() => {});
+                musicPlaying = true;
+                musicIcon.className = 'fa-solid fa-volume-high';
+            } else {
+                bgMusic.pause();
+                musicPlaying = false;
+                musicIcon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+
+        function ensureMusicPlays() {
+            if (!musicPlaying) {
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    musicIcon.className = 'fa-solid fa-volume-high';
+                }).catch(() => {});
+            }
+        }
+
+        /* Step Navigation */
+        function goToStep(stepNum) {
+            document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + stepNum).classList.add('active');
+
+            const dots = document.querySelectorAll('.step-dot');
+            dots.forEach((d, idx) => {
+                if (idx + 1 === stepNum) {
+                    d.className = 'step-dot w-5 h-2.5 rounded-full bg-rose-500 transition-all duration-300';
+                } else if (idx + 1 < stepNum) {
+                    d.className = 'step-dot w-2.5 h-2.5 rounded-full bg-rose-400 transition-all duration-300';
+                } else {
+                    d.className = 'step-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* Guide Banner Toggle */
+        let guidesVisible = true;
+        function toggleAllGuides() {
+            guidesVisible = !guidesVisible;
+            document.querySelectorAll('.custom-guide-banner').forEach(b => {
+                b.style.display = guidesVisible ? 'block' : 'none';
+            });
+            const btn = document.getElementById('guide-toggle-btn');
+            btn.innerHTML = guidesVisible 
+                ? '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Hide Info</span>'
+                : '<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Edit Info</span>';
+        }
+
+        /* ==========================================
+           STEP 1: HEARTBEAT SCANNER HOLD LOGIC
+           ========================================== */
+        let scanInterval = null;
+        let scanProgress = 0;
+
+        function startScanning(e) {
+            if (e) e.preventDefault();
+            ensureMusicPlays();
+            if (scanProgress >= 100) return;
+
+            document.getElementById('scan-icon').className = 'fa-solid fa-heart-pulse text-4xl text-rose-400 animate-ping';
+            document.getElementById('scan-text').innerText = 'Syncing...';
+
+            scanInterval = setInterval(() => {
+                if (scanProgress < 100) {
+                    scanProgress += 4;
+                    document.getElementById('sync-bar').style.width = scanProgress + '%';
+                    document.getElementById('sync-val').innerText = scanProgress + '%';
+                } else {
+                    clearInterval(scanInterval);
+                    document.getElementById('scan-icon').className = 'fa-solid fa-heart text-4xl text-rose-400';
+                    document.getElementById('scan-text').innerText = '100% Synced! 💖';
+                    document.getElementById('sync-label').innerHTML = 'Heartbeat Perfectly Synced! 💓';
+
+                    const btn1 = document.getElementById('btn-step-1');
+                    btn1.disabled = false;
+                    btn1.classList.remove('opacity-40', 'cursor-not-allowed');
+                    btn1.innerHTML = '<span>Explore Why I Love You</span> <i class="fa-solid fa-arrow-right"></i>';
+
+                    confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 } });
+                }
+            }, 60);
+        }
+
+        function stopScanning(e) {
+            if (e) e.preventDefault();
+            if (scanProgress < 100) {
+                clearInterval(scanInterval);
+                scanProgress = 0;
+                document.getElementById('sync-bar').style.width = '0%';
+                document.getElementById('sync-val').innerText = '0%';
+                document.getElementById('scan-icon').className = 'fa-solid fa-fingerprint text-4xl text-rose-300';
+                document.getElementById('scan-text').innerText = 'Hold Finger';
+            }
+        }
+
+        /* ==========================================
+           STEP 2: 4 REASON CARDS
+           ========================================== */
+        let revealedCards = 0;
+        function revealReason(idx, cardEl) {
+            if (cardEl.classList.contains('revealed')) return;
+            cardEl.classList.add('revealed', 'bg-rose-900/40', 'border-rose-500/60');
+            cardEl.querySelector('.card-status').classList.add('hidden');
+            cardEl.querySelector('p').classList.remove('hidden');
+
+            revealedCards++;
+            if (revealedCards === 4) {
+                const btn2 = document.getElementById('btn-step-2');
+                btn2.disabled = false;
+                btn2.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn2.innerHTML = '<span>View Our Memories</span> <i class="fa-solid fa-arrow-right"></i>';
+                confetti({ particleCount: 45, spread: 70, origin: { y: 0.65 } });
+            }
+        }
+
+        /* ==========================================
+           STEP 3: POLAROID & LOVE METER
+           ========================================== */
+        const photos = [
+            "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80",
+            "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80"
+        ];
+        function switchPhoto(idx) {
+            document.getElementById('polaroid-img').src = photos[idx];
+        }
+
+        function updateLoveMeter(val) {
+            const label = document.getElementById('love-val');
+            const status = document.getElementById('love-status');
+            const btn3 = document.getElementById('btn-step-3');
+
+            if (val >= 100) {
+                label.innerText = '∞ Infinity %';
+                label.className = 'text-rose-400 font-extrabold text-sm animate-pulse';
+                status.innerText = '💖 My love for you has no limit!';
+
+                btn3.disabled = false;
+                btn3.classList.remove('opacity-40', 'cursor-not-allowed');
+                btn3.innerHTML = '<span>Read Secret Letter 💌</span> <i class="fa-solid fa-arrow-right"></i>';
+                confetti({ particleCount: 35, spread: 50, origin: { y: 0.65 } });
+            } else {
+                label.innerText = val + '%';
+                label.className = 'text-rose-400 font-bold';
+                status.innerText = 'Keep sliding to 100% (Infinity)... 🚀';
+            }
+        }
+
+        /* =================================================================
+           STEP 5: BULLETPROOF RUNAWAY "NO" BUTTON (MOBILE TOUCH + DESKTOP)
+           ================================================================= */
+        let noDodgeCount = 0;
+        const noPleaTexts = [
+            "Are you sure? 🥺",
+            "Think again! 😜",
+            "Can't touch me! 🏃💨",
+            "Nice try! 😂",
+            "Just click YES! 💖",
+            "Still trying? 🤭"
+        ];
+
+        function dodgeNoButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            noDodgeCount++;
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const arena = document.getElementById('proposal-arena');
+
+            const arenaRect = arena.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth || 80;
+            const btnHeight = noBtn.offsetHeight || 40;
+
+            // Safe bounded random positions within the arena
+            const maxX = (arenaRect.width / 2) - (btnWidth / 2) - 10;
+            const maxY = 45;
+
+            const randX = (Math.random() * (maxX * 2)) - maxX;
+            const randY = (Math.random() * (maxY * 2)) - maxY;
+
+            noBtn.style.transform = `translate(${randX}px, ${randY}px) scale(0.92)`;
+            noBtn.innerText = noPleaTexts[noDodgeCount % noPleaTexts.length];
+
+            // Scale UP YES button smoothly!
+            const newScale = Math.min(1.35, 1 + noDodgeCount * 0.08);
+            yesBtn.style.transform = `scale(${newScale})`;
+        }
+
+        // Attach Instant Touch, Pointer & Mouse Handlers for NO Button
+        const noBtnEl = document.getElementById('no-btn');
+        ['touchstart', 'pointerdown', 'mouseover', 'mouseenter', 'click'].forEach(evt => {
+            noBtnEl.addEventListener(evt, dodgeNoButton, { passive: false });
+        });
+
+        function acceptProposal() {
+            document.getElementById('proposal-arena').classList.add('hidden');
+            document.getElementById('celebration-box').classList.remove('hidden');
+
+            confetti({
+                particleCount: 120,
+                spread: 85,
+                origin: { y: 0.6 }
+            });
+        }
+
+        /* ==========================================
+           MODAL & WHATSAPP CONFIGURATOR
+           ========================================== */
+        function openCustomModal() {
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function setModalLang(mode) {
+            const enEls = document.querySelectorAll('.m-en');
+            const taEls = document.querySelectorAll('.m-ta');
+            ['both', 'ta', 'en'].forEach(k => {
+                document.getElementById('lang-' + k).className = (k === mode)
+                    ? 'lang-pill-active text-[10px] font-semibold px-2.5 py-1 rounded-lg transition'
+                    : 'text-pink-200/70 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition';
+            });
+
+            if (mode === 'both') {
+                enEls.forEach(e => e.style.display = 'inline');
+                taEls.forEach(e => e.style.display = 'block');
+            } else if (mode === 'ta') {
+                enEls.forEach(e => e.style.display = 'none');
+                taEls.forEach(e => e.style.display = 'block');
+            } else {
+                enEls.forEach(e => e.style.display = 'inline');
+                taEls.forEach(e => e.style.display = 'none');
+            }
+        }
+
+        function applyLivePreview() {
+            const name = document.getElementById('in-name').value.trim();
+            const r1 = document.getElementById('in-r1').value.trim();
+            const r2 = document.getElementById('in-r2').value.trim();
+            const r3 = document.getElementById('in-r3').value.trim();
+            const r4 = document.getElementById('in-r4').value.trim();
+            const photocap = document.getElementById('in-photocap').value.trim();
+            const letter = document.getElementById('in-letter').value.trim();
+            const sender = document.getElementById('in-sender').value.trim();
+
+            if (name) document.getElementById('p-name').innerText = name;
+            if (r1) document.getElementById('r-text-1').innerText = r1;
+            if (r2) document.getElementById('r-text-2').innerText = r2;
+            if (r3) document.getElementById('r-text-3').innerText = r3;
+            if (r4) document.getElementById('r-text-4').innerText = r4;
+            if (photocap) document.getElementById('polaroid-caption').innerText = photocap;
+            if (letter) document.getElementById('letter-body').innerText = letter;
+            if (sender) document.getElementById('letter-sender').innerText = '— ' + sender;
+
+            closeCustomModal();
+            goToStep(1);
+        }
+
+        function sendLoveOrderWhatsApp() {
+            const name = document.getElementById('in-name').value.trim() || "Sweetheart";
+            const r1 = document.getElementById('in-r1').value.trim() || "Your smile lights up my days";
+            const r2 = document.getElementById('in-r2').value.trim() || "Your hugs feel like home";
+            const r3 = document.getElementById('in-r3').value.trim() || "You understand me without words";
+            const r4 = document.getElementById('in-r4').value.trim() || "You make me a happier human";
+            const photocap = document.getElementById('in-photocap').value.trim() || "Every moment with you is magic ✨";
+            const letter = document.getElementById('in-letter').value.trim() || "Default Romantic Letter";
+            const sender = document.getElementById('in-sender').value.trim() || "Yours Forever ❤️";
+            const song = document.getElementById('in-song').value.trim() || "Default Romantic Piano";
+
+            const msg = 
+`💖 *NEW ORDER: LOVE LITE WEBSITE (₹299)* 💖
+----------------------------------
+✨ *Step 1 (Name):* ${name}
+
+💌 *Step 2 (4 Reasons):*
+1. ${r1}
+2. ${r2}
+3. ${r3}
+4. ${r4}
+
+📸 *Step 3 (Polaroid Caption):*
+${photocap}
+
+💌 *Step 4 & 5 (Letter & Sender):*
+"${letter}"
+• From: ${sender}
+• Song: ${song}
+----------------------------------
+📸 *I will send 3 couple photos right here on WhatsApp!*`;
+
+            const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
